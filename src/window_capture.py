@@ -47,6 +47,20 @@ class _RECT(ctypes.Structure):
     ]
 
 
+class _POINT(ctypes.Structure):
+    _fields_ = [
+        ("x", wintypes.LONG),
+        ("y", wintypes.LONG),
+    ]
+
+
+def get_cursor_pos_physical() -> tuple[int, int]:
+    """Return current cursor position in exact Win32 physical screen pixels."""
+    pt = _POINT()
+    ctypes.windll.user32.GetCursorPos(ctypes.byref(pt))
+    return int(pt.x), int(pt.y)
+
+
 def enable_dpi_awareness() -> None:
     """Enable per-monitor DPI awareness so Win32 rects match physical screen pixels."""
     try:
@@ -140,7 +154,8 @@ def grab_region_bgr(left: int, top: int, width: int, height: int) -> np.ndarray 
     if width <= 10 or height <= 10:
         return None
     monitor = {"left": int(left), "top": int(top), "width": int(width), "height": int(height)}
-    with mss.mss() as sct:
+    mss_cls = getattr(mss, "MSS", mss.mss)
+    with mss_cls() as sct:
         shot = sct.grab(monitor)
         # mss returns BGRA
         arr = np.asarray(shot, dtype=np.uint8)

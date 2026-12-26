@@ -39,7 +39,7 @@ def play_rarity_chime(tier: int) -> None:
 
     threading.Thread(target=_beep, daemon=True).start()
 
-from PySide6.QtCore import QPoint, QRect, Qt, QThread, Signal
+from PySide6.QtCore import QPoint, QRect, Qt, QThread, QTimer, Signal
 from PySide6.QtGui import QColor, QFont, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import (
     QApplication,
@@ -67,6 +67,7 @@ from src.window_capture import (
     WindowInfo,
     frame_signature,
     frames_are_similar,
+    get_cursor_pos_physical,
     get_window_rect,
     grab_region_bgr,
     list_windows,
@@ -83,7 +84,7 @@ class CaptureConfig:
 
 
 class RegionSelectorOverlay(QWidget):
-    """Fullscreen translucent overlay allowing the user to drag-select a tag region."""
+    """Multi-monitor, HiDPI-safe fullscreen overlay for drag-selecting the 5-tag region."""
 
     region_selected = Signal(tuple)
 
@@ -96,6 +97,8 @@ class RegionSelectorOverlay(QWidget):
         )
         self._banner_text = banner_text
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        self.setMouseTracking(True)
         self.setCursor(Qt.CursorShape.CrossCursor)
 
         virtual_geom = QApplication.primaryScreen().virtualGeometry()
@@ -103,56 +106,121 @@ class RegionSelectorOverlay(QWidget):
 
         self._origin: QPoint | None = None
         self._current: QPoint | None = None
+        self._phys_origin: tuple[int, int] | None = None
+        self._phys_current: tuple[int, int] | None = None
+
+    def showEvent(self, event) -> None:
+        super().showEvent(event)
+        self.raise_()
+        self.activateWindow()
+        self.setFocus(Qt.FocusReason.ActiveWindowFocusReason)
 
     def paintEvent(self, _event) -> None:
         painter = QPainter(self)
-        painter.fillRect(self.rect(), QColor(0, 0, 0, 140))
-
-        banner_w = 600
-        banner_h = 44
-        banner_rect = QRect((self.width() - banner_w) // 2, 32, banner_w, banner_h)
-        painter.setBrush(QColor(20, 20, 24, 235))
-        painter.setPen(QPen(QColor(234, 179, 8), 1.5))
-        painter.drawRoundedRect(banner_rect, 8, 8)
-
-        painter.setPen(QColor(255, 255, 255))
-        font = QFont("Malgun Gothic", 11, QFont.Weight.Bold)
-        painter.setFont(font)
-        painter.drawText(banner_rect, Qt.AlignmentFlag.AlignCenter, self._banner_text)
+        dim_color = QColor(0, 0, 0, 125)
+        full = self.rect()
 
         if self._origin and self._current:
-            sel = QRect(self._origin, self._current).normalized()
-            painter.setCompositionMode(QPainter.CompositionMode.CompositionMode_Clear)
-            painter.fillRect(sel, Qt.GlobalColor.transparent)
-            painter.setCompositionMode(QPainter.CompositionMode.CompositionMode_SourceOver)
-            pen = QPen(QColor(234, 179, 8), 2)
-            painter.setPen(pen)
+            sel = QRect(self._origin, self._current).normalized().intersected(full)
+            # Paint dimmed backdrop around the 4 outer sides (avoids CompositionMode_Clear click-through)
+            if sel.top() > full.top():
+                painter.fillRect(QRect(full.left(), full.top(), full.width(), sel.top() - full.top()), dim_color)
+            if sel.bottom() < full.bottom():
+                painter.fillRect(
+                    QRect(full.left(), sel.bottom() + 1, full.width(), full.bottom() - sel.bottom()),
+                    dim_color,
+                )
+            if sel.left() > full.left():
+                painter.fillRect(QRect(full.left(), sel.top(), sel.left() - full.left(), sel.height()), dim_color)
+            if sel.right() < full.right():
+                painter.fillRect(
+                    QRect(sel.right() + 1, sel.top(), full.right() - sel.right(), sel.height()),
+                    dim_color,
+                )
+            # Alpha=1 keeps mouse hit-testing solid on Windows while staying visually 100% clear
+            painter.fillRect(sel, QColor(0, 0, 0, 1))
+            painter.setPen(QPen(QColor(234, 179, 8), 2))
             painter.drawRect(sel)
 
+            # Live pixel-size pill badge
+            if self._phys_origin and self._phys_current:
+                pw = abs(self._phys_current[0] - self._phys_origin[0])
+                ph = abs(self._phys_current[1] - self._phys_origin[1])
+            else:
+                pw, ph = sel.width(), sel.height()
+            size_txt = f"{pw} × {ph} px"
+            badge_w, badge_h = 112, 24
+            bx = sel.left()
+            by = sel.bottom() + 8 if sel.bottom() + 36 < full.bottom() else max(8, sel.top() - 32)
+            badge_rect = QRect(bx, by, badge_w, badge_h)
+            painter.setBrush(QColor(20, 20, 24, 230))
+            painter.setPen(QPen(QColor(234, 179, 8), 1))
+            painter.drawRoundedRect(badge_rect, 5, 5)
+            painter.setPen(QColor(255, 255, 255))
+            painter.setFont(QFont("Malgun Gothic", 9, QFont.Weight.Bold))
+            painter.drawText(badge_rect, Qt.AlignmentFlag.AlignCenter, size_txt)
+        else:
+            painter.fillRect(full, dim_color)
+
+        # Draw centered instruction banner independently on EACH monitor (never split across bezels)
+        font = QFont("Malgun Gothic", 11, QFont.Weight.Bold)
+        painter.setFont(font)
+        for scr in QApplication.screens():
+            s_geom = scr.geometry()
+            local_tl = self.mapFromGlobal(s_geom.topLeft())
+            banner_w = min(600, max(320, s_geom.width() - 80))
+            banner_h = 42
+            bx = local_tl.x() + (s_geom.width() - banner_w) // 2
+            by = local_tl.y() + 28
+            banner_rect = QRect(bx, by, banner_w, banner_h)
+            painter.setBrush(QColor(20, 20, 24, 235))
+            painter.setPen(QPen(QColor(234, 179, 8), 1.5))
+            painter.drawRoundedRect(banner_rect, 8, 8)
+            painter.setPen(QColor(255, 255, 255))
+            painter.drawText(banner_rect, Qt.AlignmentFlag.AlignCenter, self._banner_text)
+
     def mousePressEvent(self, event) -> None:
+        if event.button() == Qt.MouseButton.RightButton:
+            self.close()
+            return
         if event.button() == Qt.MouseButton.LeftButton:
             self._origin = event.position().toPoint()
             self._current = self._origin
+            self._phys_origin = get_cursor_pos_physical()
+            self._phys_current = self._phys_origin
             self.update()
 
     def mouseMoveEvent(self, event) -> None:
         if self._origin is not None:
             self._current = event.position().toPoint()
+            self._phys_current = get_cursor_pos_physical()
             self.update()
 
     def mouseReleaseEvent(self, event) -> None:
         if event.button() == Qt.MouseButton.LeftButton and self._origin and self._current:
             sel = QRect(self._origin, self._current).normalized()
+            phys_end = get_cursor_pos_physical()
+            phys_start = self._phys_origin or phys_end
+
+            self.hide()
             self.close()
-            if sel.width() >= 40 and sel.height() >= 25:
-                top_left = self.mapToGlobal(sel.topLeft())
-                screen = QApplication.screenAt(top_left) or QApplication.primaryScreen()
+
+            pw = abs(phys_end[0] - phys_start[0])
+            ph = abs(phys_end[1] - phys_start[1])
+            if pw >= 40 and ph >= 25:
+                phys = (min(phys_start[0], phys_end[0]), min(phys_start[1], phys_end[1]), pw, ph)
+                self.region_selected.emit(phys)
+            elif sel.width() >= 40 and sel.height() >= 25:
+                # Fallback for synthetic mouse events (e.g., automated tests without hardware cursor move)
+                tl = self.mapToGlobal(sel.topLeft())
+                br = self.mapToGlobal(sel.bottomRight())
+                screen = QApplication.screenAt(tl) or QApplication.primaryScreen()
                 dpr = screen.devicePixelRatio() if screen else 1.0
                 phys = (
-                    int(round(top_left.x() * dpr)),
-                    int(round(top_left.y() * dpr)),
-                    int(round(sel.width() * dpr)),
-                    int(round(sel.height() * dpr)),
+                    int(round(tl.x() * dpr)),
+                    int(round(tl.y() * dpr)),
+                    int(round((br.x() - tl.x()) * dpr)),
+                    int(round((br.y() - tl.y()) * dpr)),
                 )
                 self.region_selected.emit(phys)
 
@@ -878,12 +946,17 @@ class RecruitHelperWindow(QWidget):
         left, top, width, height = rect
         self._capture_mode = "roi"
         self._roi_rect = (left, top, width, height)
-        self.worker.update_config(mode="roi", roi=self._roi_rect)
         self.mode_lbl.setText(tr(self.lang, "mode_roi", w=width, h=height))
         self.reset_roi_btn.setVisible(True)
         self._save_current_settings()
-        if not self._is_capturing:
-            self._toggle_capture()
+
+        # Delay first ROI scan by 160ms so Windows DWM fully clears the selection overlay
+        def _apply_and_start() -> None:
+            self.worker.update_config(mode="roi", roi=self._roi_rect)
+            if not self._is_capturing:
+                self._toggle_capture()
+
+        QTimer.singleShot(160, _apply_and_start)
 
     def _reset_to_window_mode(self) -> None:
         self._capture_mode = "window"
