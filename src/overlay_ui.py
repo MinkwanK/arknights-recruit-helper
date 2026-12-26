@@ -1,4 +1,4 @@
-"""PySide6 Always-On-Top Themeable Overlay UI for Arknights KR Recruitment Helper."""
+"""PySide6 Always-On-Top Multi-Language (KR/EN/JP/CN) Themeable Overlay UI."""
 
 from __future__ import annotations
 
@@ -23,8 +23,10 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from src.ocr_engine import LocalKoreanOCR
+from src.i18n import LANG_LABELS, SUPPORTED_LANGS, tr
+from src.ocr_engine import LocalMultiLangOCR
 from src.paths import get_asset_path
+from src.settings import AppSettings, load_settings, save_settings
 from src.solver import ComboResult, RecruitSolver
 from src.tag_matcher import TagMatcher
 from src.themes import THEMES, ThemeSpec, build_stylesheet
@@ -44,6 +46,7 @@ class CaptureConfig:
     hwnd: int = 0
     roi: tuple[int, int, int, int] | None = None
     interval_sec: float = 3.0
+    lang: str = "kr"
 
 
 class RegionSelectorOverlay(QWidget):
@@ -51,13 +54,14 @@ class RegionSelectorOverlay(QWidget):
 
     region_selected = Signal(tuple)
 
-    def __init__(self) -> None:
+    def __init__(self, banner_text: str) -> None:
         super().__init__(
             None,
             Qt.WindowType.FramelessWindowHint
             | Qt.WindowType.WindowStaysOnTopHint
             | Qt.WindowType.Tool,
         )
+        self._banner_text = banner_text
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
         self.setCursor(Qt.CursorShape.CrossCursor)
 
@@ -71,7 +75,7 @@ class RegionSelectorOverlay(QWidget):
         painter = QPainter(self)
         painter.fillRect(self.rect(), QColor(0, 0, 0, 140))
 
-        banner_w = 560
+        banner_w = 600
         banner_h = 44
         banner_rect = QRect((self.width() - banner_w) // 2, 32, banner_w, banner_h)
         painter.setBrush(QColor(20, 20, 24, 235))
@@ -81,11 +85,7 @@ class RegionSelectorOverlay(QWidget):
         painter.setPen(QColor(255, 255, 255))
         font = QFont("Malgun Gothic", 11, QFont.Weight.Bold)
         painter.setFont(font)
-        painter.drawText(
-            banner_rect,
-            Qt.AlignmentFlag.AlignCenter,
-            "명일방주 공개모집 '태그 5개 영역'을 드래그해서 선택하세요 (ESC: 취소)",
-        )
+        painter.drawText(banner_rect, Qt.AlignmentFlag.AlignCenter, self._banner_text)
 
         if self._origin and self._current:
             sel = QRect(self._origin, self._current).normalized()
@@ -129,22 +129,28 @@ class RegionSelectorOverlay(QWidget):
 
 
 class CaptureWorker(QThread):
-    """Background worker capturing every 3 seconds and running local RapidOCR."""
+    """Background worker capturing every 3 seconds and running offline multi-language RapidOCR."""
 
     ocr_ready = Signal()
     tags_detected = Signal(list, list, float)
-    status_changed = Signal(str)
+    status_key_changed = Signal(str)
     error_occurred = Signal(str)
 
-    def __init__(self, matcher: TagMatcher) -> None:
+    def __init__(self, initial_lang: str, matcher: TagMatcher) -> None:
         super().__init__()
-        self._matcher = matcher
         self._lock = threading.Lock()
-        self._config = CaptureConfig()
+        self._matcher = matcher
+        self._config = CaptureConfig(lang=initial_lang)
         self._running = False
         self._stop_event = threading.Event()
         self._force_next = True
-        self._ocr: LocalKoreanOCR | None = None
+        self._ocr: LocalMultiLangOCR | None = None
+
+    def set_language(self, lang: str, matcher: TagMatcher) -> None:
+        with self._lock:
+            self._config.lang = lang
+            self._matcher = matcher
+            self._force_next = True
 
     def update_config(
         self,
@@ -176,12 +182,15 @@ class CaptureWorker(QThread):
 
     def run(self) -> None:
         try:
-            self.status_changed.emit("로컬 AI OCR 모델 로딩 중...")
-            self._ocr = LocalKoreanOCR()
+            self.status_key_changed.emit("status_loading")
+            self._ocr = LocalMultiLangOCR()
+            with self._lock:
+                init_lang = self._config.lang
+            self._ocr.warmup(init_lang)
             self.ocr_ready.emit()
-            self.status_changed.emit("로컬 AI 준비 완료 · 3초 자동 감지 대기")
+            self.status_key_changed.emit("status_ready")
         except Exception as exc:
-            self.error_occurred.emit(f"OCR 엔진 초기화 실패: {exc}")
+            self.error_occurred.emit(f"OCR Init Error: {exc}")
             return
 
         last_sig = None
@@ -189,11 +198,13 @@ class CaptureWorker(QThread):
         while not self._stop_event.is_set():
             with self._lock:
                 active = self._running
+                matcher = self._matcher
                 cfg = CaptureConfig(
                     mode=self._config.mode,
                     hwnd=self._config.hwnd,
                     roi=self._config.roi,
                     interval_sec=self._config.interval_sec,
+                    lang=self._config.lang,
                 )
                 force = self._force_next
                 self._force_next = False
@@ -211,29 +222,29 @@ class CaptureWorker(QThread):
             elif cfg.hwnd:
                 rect = get_window_rect(cfg.hwnd)
                 if rect is None:
-                    self.status_changed.emit("선택한 창을 찾을 수 없음 (최소화되었거나 닫힘)")
+                    self.status_key_changed.emit("status_no_win")
                     self._stop_event.wait(cfg.interval_sec)
                     continue
             else:
-                self.status_changed.emit("명일방주 창을 선택하거나 영역을 지정하세요")
+                self.status_key_changed.emit("status_pick_win")
                 self._stop_event.wait(cfg.interval_sec)
                 continue
 
             try:
                 bgr = grab_region_bgr(*rect)
                 if bgr is None:
-                    self.status_changed.emit("화면 캡처 실패")
+                    self.status_key_changed.emit("status_cap_fail")
                 else:
                     sig = frame_signature(bgr)
                     if force or not frames_are_similar(last_sig, sig):
                         last_sig = sig
-                        boxes, elapsed_ms = self._ocr.recognize(bgr)
+                        boxes, elapsed_ms = self._ocr.recognize(bgr, lang=cfg.lang)
                         ocr_items = [(b.text, b.score, b.bbox) for b in boxes]
-                        tags = self._matcher.extract_tags(ocr_items)
+                        tags = matcher.extract_tags(ocr_items)
                         raw_texts = [b.text for b in boxes]
                         self.tags_detected.emit(tags, raw_texts, elapsed_ms)
             except Exception as exc:
-                self.status_changed.emit(f"캡처/인식 오류: {exc}")
+                self.error_occurred.emit(f"OCR Error: {exc}")
 
             elapsed_loop = time.perf_counter() - t_loop
             wait_sec = max(0.1, cfg.interval_sec - elapsed_loop)
@@ -241,13 +252,29 @@ class CaptureWorker(QThread):
 
 
 class RecruitHelperWindow(QWidget):
-    """Themeable Always-On-Top HUD window."""
+    """Multi-language, themeable, settings-persistent Always-On-Top HUD window."""
 
-    def __init__(self, theme_key: str = "paper_light") -> None:
+    def __init__(
+        self,
+        theme_key: str | None = None,
+        lang: str | None = None,
+        persist_settings: bool = True,
+    ) -> None:
         super().__init__()
-        self.solver = RecruitSolver()
-        self.matcher = TagMatcher(self.solver.all_tags)
-        self.theme: ThemeSpec = THEMES.get(theme_key, THEMES["paper_light"])
+        self._persist_settings = persist_settings
+        self._settings: AppSettings = load_settings() if persist_settings else AppSettings().normalized()
+        if lang in SUPPORTED_LANGS:
+            self._settings.language = lang
+        if theme_key in THEMES:
+            self._settings.theme = theme_key
+
+        self.lang: str = self._settings.language
+        self.theme: ThemeSpec = THEMES.get(self._settings.theme, THEMES["paper_light"])
+
+        self._solvers: dict[str, RecruitSolver] = {}
+        self._matchers: dict[str, TagMatcher] = {}
+        self.solver = self._get_solver(self.lang)
+        self.matcher = self._get_matcher(self.lang)
 
         self._windows: list[WindowInfo] = []
         self._current_tags: list[str] = []
@@ -256,18 +283,40 @@ class RecruitHelperWindow(QWidget):
         self._ocr_loaded = False
         self._manual_buttons: dict[str, QPushButton] = {}
         self._region_overlay: RegionSelectorOverlay | None = None
+        self._last_status_key = "status_init"
+        self._roi_rect: tuple[int, int, int, int] | None = (
+            tuple(self._settings.roi) if self._settings.roi else None  # type: ignore[arg-type]
+        )
+        self._capture_mode: str = self._settings.capture_mode
 
         self._setup_window()
         self._build_ui()
-        self.apply_theme(self.theme.key)
         self._start_worker()
+        self._apply_saved_state()
         self._refresh_windows(auto_select=True)
 
+    def _get_solver(self, lang: str) -> RecruitSolver:
+        if lang not in self._solvers:
+            self._solvers[lang] = RecruitSolver(lang=lang)
+        return self._solvers[lang]
+
+    def _get_matcher(self, lang: str) -> TagMatcher:
+        if lang not in self._matchers:
+            solver = self._get_solver(lang)
+            self._matchers[lang] = TagMatcher(solver.all_tags, lang=lang)
+        return self._matchers[lang]
+
     def _setup_window(self) -> None:
-        self.setWindowTitle("명일방주 공개모집 로컬 AI 도우미")
-        self.setMinimumSize(440, 560)
-        self.resize(470, 680)
-        self.setWindowFlag(Qt.WindowType.WindowStaysOnTopHint, True)
+        self.setMinimumSize(455, 580)
+        self.resize(480, 690)
+        self.setWindowFlag(Qt.WindowType.WindowStaysOnTopHint, self._settings.always_on_top)
+        if self._settings.window_pos:
+            x, y = self._settings.window_pos
+            screen = QApplication.primaryScreen()
+            if screen:
+                vg = screen.virtualGeometry()
+                if vg.contains(x + 40, y + 40):
+                    self.move(x, y)
 
     def _build_ui(self) -> None:
         root = QVBoxLayout(self)
@@ -297,24 +346,24 @@ class RecruitHelperWindow(QWidget):
 
         title_col = QVBoxLayout()
         title_col.setSpacing(2)
-        title_line = QHBoxLayout()
-        title_line.setSpacing(6)
-        self.title_lbl = QLabel("명일방주 공개모집 도우미")
-        title_line.addWidget(self.title_lbl)
+        self.title_lbl = QLabel()
+        title_col.addWidget(self.title_lbl)
 
-        self.badge_lbl = QLabel("LOCAL AI")
-        title_line.addWidget(self.badge_lbl)
-        title_line.addStretch()
-        title_col.addLayout(title_line)
-
-        self.sub_lbl = QLabel("오프라인 PP-OCRv5 한국어 · 한섭 149명 공채 DB")
+        self.sub_lbl = QLabel()
         title_col.addWidget(self.sub_lbl)
         header_row.addLayout(title_col, stretch=1)
 
-        self.pin_btn = QPushButton("항상 위")
+        self.lang_combo = QComboBox()
+        self.lang_combo.setFixedWidth(108)
+        for code in SUPPORTED_LANGS:
+            self.lang_combo.addItem(LANG_LABELS[code], code)
+        self.lang_combo.currentIndexChanged.connect(self._on_language_changed)
+        header_row.addWidget(self.lang_combo)
+
+        self.pin_btn = QPushButton()
         self.pin_btn.setObjectName("togglePill")
         self.pin_btn.setCheckable(True)
-        self.pin_btn.setChecked(True)
+        self.pin_btn.setChecked(self._settings.always_on_top)
         self.pin_btn.toggled.connect(self._toggle_always_on_top)
         header_row.addWidget(self.pin_btn)
         root.addWidget(header_card)
@@ -332,27 +381,25 @@ class RecruitHelperWindow(QWidget):
         self.win_combo.currentIndexChanged.connect(self._on_window_selected)
         win_row.addWidget(self.win_combo, stretch=1)
 
-        refresh_btn = QPushButton("↻")
-        refresh_btn.setFixedWidth(34)
-        refresh_btn.setToolTip("열린 창 목록 새로고침")
-        refresh_btn.clicked.connect(lambda: self._refresh_windows(auto_select=False))
-        win_row.addWidget(refresh_btn)
+        self.refresh_btn = QPushButton("↻")
+        self.refresh_btn.setFixedWidth(34)
+        self.refresh_btn.clicked.connect(lambda: self._refresh_windows(auto_select=False))
+        win_row.addWidget(self.refresh_btn)
 
-        self.roi_btn = QPushButton("영역 지정")
-        self.roi_btn.setToolTip("공개모집 태그 5개 구역만 드래그해 지정 (더 빠르고 정확)")
+        self.roi_btn = QPushButton()
         self.roi_btn.clicked.connect(self._open_region_selector)
         win_row.addWidget(self.roi_btn)
         ctrl_v.addLayout(win_row)
 
         action_row = QHBoxLayout()
         action_row.setSpacing(8)
-        self.toggle_btn = QPushButton("▶  실시간 감지 시작 (3초)")
+        self.toggle_btn = QPushButton()
         self.toggle_btn.setObjectName("primaryBtn")
         self.toggle_btn.setMinimumHeight(38)
         self.toggle_btn.clicked.connect(self._toggle_capture)
         action_row.addWidget(self.toggle_btn, stretch=1)
 
-        self.manual_toggle_btn = QPushButton("수동 태그")
+        self.manual_toggle_btn = QPushButton()
         self.manual_toggle_btn.setMinimumHeight(38)
         self.manual_toggle_btn.setCheckable(True)
         self.manual_toggle_btn.toggled.connect(self._toggle_manual_drawer)
@@ -362,38 +409,37 @@ class RecruitHelperWindow(QWidget):
         opt_row = QHBoxLayout()
         opt_row.setSpacing(8)
 
-        self.robot_btn = QPushButton("로봇(1★)")
+        self.robot_btn = QPushButton()
         self.robot_btn.setObjectName("togglePill")
         self.robot_btn.setCheckable(True)
-        self.robot_btn.setChecked(True)
-        self.robot_btn.toggled.connect(self._recompute_results)
+        self.robot_btn.setChecked(self._settings.include_robots)
+        self.robot_btn.toggled.connect(self._on_robot_toggled)
         opt_row.addWidget(self.robot_btn)
 
-        self.op_lbl = QLabel("투명도")
+        self.op_lbl = QLabel()
         opt_row.addWidget(self.op_lbl)
 
         self.opacity_slider = QSlider(Qt.Orientation.Horizontal)
         self.opacity_slider.setRange(55, 100)
-        self.opacity_slider.setValue(96)
+        self.opacity_slider.setValue(self._settings.opacity)
         self.opacity_slider.setFixedWidth(74)
         self.opacity_slider.valueChanged.connect(self._on_opacity_changed)
         opt_row.addWidget(self.opacity_slider)
 
-        self.opacity_val_lbl = QLabel("96%")
-        self.opacity_val_lbl.setFixedWidth(30)
+        self.opacity_val_lbl = QLabel(f"{self._settings.opacity}%")
+        self.opacity_val_lbl.setFixedWidth(32)
         opt_row.addWidget(self.opacity_val_lbl)
 
         opt_row.addStretch()
 
         self.theme_combo = QComboBox()
         self.theme_combo.setFixedWidth(124)
-        self.theme_combo.setToolTip("UI 테마 변경")
-        for key, spec in THEMES.items():
-            self.theme_combo.addItem(spec.name, key)
+        for key in THEMES:
+            self.theme_combo.addItem("", key)
         self.theme_combo.currentIndexChanged.connect(self._on_theme_changed)
         opt_row.addWidget(self.theme_combo)
 
-        self.reset_roi_btn = QPushButton("전체창")
+        self.reset_roi_btn = QPushButton()
         self.reset_roi_btn.setObjectName("ghostBtn")
         self.reset_roi_btn.setVisible(False)
         self.reset_roi_btn.clicked.connect(self._reset_to_window_mode)
@@ -409,20 +455,21 @@ class RecruitHelperWindow(QWidget):
         tags_v.setSpacing(7)
 
         tags_hdr = QHBoxLayout()
-        self.tags_title_lbl = QLabel("인식된 태그")
+        self.tags_title_lbl = QLabel()
         tags_hdr.addWidget(self.tags_title_lbl)
 
         self.tag_count_lbl = QLabel("0 / 5")
         tags_hdr.addWidget(self.tag_count_lbl)
         tags_hdr.addStretch()
 
-        clear_btn = QPushButton("초기화")
-        clear_btn.setObjectName("ghostBtn")
-        clear_btn.clicked.connect(self._clear_tags)
-        tags_hdr.addWidget(clear_btn)
+        self.clear_btn = QPushButton()
+        self.clear_btn.setObjectName("ghostBtn")
+        self.clear_btn.clicked.connect(self._clear_tags)
+        tags_hdr.addWidget(self.clear_btn)
         tags_v.addLayout(tags_hdr)
 
-        self.detected_tags_layout = QHBoxLayout()
+        self.detected_tags_layout = QGridLayout()
+        self.detected_tags_layout.setContentsMargins(0, 0, 0, 0)
         self.detected_tags_layout.setSpacing(6)
         tags_v.addLayout(self.detected_tags_layout)
         root.addWidget(tags_frame)
@@ -431,28 +478,21 @@ class RecruitHelperWindow(QWidget):
         self.manual_frame = QFrame()
         self.manual_frame.setObjectName("panelCard")
         self.manual_frame.setVisible(False)
-        grid = QGridLayout(self.manual_frame)
-        grid.setContentsMargins(8, 8, 8, 8)
-        grid.setSpacing(4)
-        cols = 4
-        for idx, tag in enumerate(self.solver.all_tags):
-            btn = QPushButton(tag)
-            btn.setCheckable(True)
-            btn.clicked.connect(lambda checked, t=tag: self._on_manual_tag_clicked(t, checked))
-            self._manual_buttons[tag] = btn
-            grid.addWidget(btn, idx // cols, idx % cols)
+        self.manual_grid = QGridLayout(self.manual_frame)
+        self.manual_grid.setContentsMargins(8, 8, 8, 8)
+        self.manual_grid.setSpacing(4)
         root.addWidget(self.manual_frame)
 
         # ── 5. Recommended Combinations Section ──────────────────────────
         res_hdr = QHBoxLayout()
-        self.res_title_lbl = QLabel("확정 추천 조합")
+        self.res_title_lbl = QLabel()
         res_hdr.addWidget(self.res_title_lbl)
 
         self.combo_count_lbl = QLabel("")
         res_hdr.addWidget(self.combo_count_lbl)
         res_hdr.addStretch()
 
-        self.mode_lbl = QLabel("창 전체")
+        self.mode_lbl = QLabel()
         res_hdr.addWidget(self.mode_lbl)
         root.addLayout(res_hdr)
 
@@ -477,7 +517,7 @@ class RecruitHelperWindow(QWidget):
         self.status_dot = QLabel("●")
         status_row.addWidget(self.status_dot)
 
-        self.status_lbl = QLabel("로컬 AI 초기화 중...")
+        self.status_lbl = QLabel()
         self.status_lbl.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
         status_row.addWidget(self.status_lbl, stretch=1)
 
@@ -485,12 +525,127 @@ class RecruitHelperWindow(QWidget):
         status_row.addWidget(self.latency_lbl)
         root.addLayout(status_row)
 
-    def apply_theme(self, theme_key: str) -> None:
+    def _rebuild_manual_tag_grid(self) -> None:
+        while self.manual_grid.count():
+            item = self.manual_grid.takeAt(0)
+            w = item.widget()
+            if w:
+                w.deleteLater()
+        self._manual_buttons.clear()
+
+        t = self.theme
+        cols = 4 if self.lang != "en" else 3
+        for idx, tag in enumerate(self.solver.all_tags):
+            btn = QPushButton(tag)
+            btn.setCheckable(True)
+            btn.setChecked(tag in self._current_tags)
+            btn.setStyleSheet(
+                f"QPushButton {{ font-size: 11px; padding: 4px 4px; border-radius: 5px; "
+                f"background: {t.btn_bg}; border: 1px solid {t.btn_border}; color: {t.btn_fg}; }}"
+                f"QPushButton:hover {{ border-color: {t.btn_hover_border}; }}"
+                f"QPushButton:checked {{ background: {t.primary_bg}; border-color: {t.primary_bg}; "
+                f"color: {t.primary_fg}; font-weight: 800; }}"
+            )
+            btn.clicked.connect(lambda checked, tg=tag: self._on_manual_tag_clicked(tg, checked))
+            self._manual_buttons[tag] = btn
+            self.manual_grid.addWidget(btn, idx // cols, idx % cols)
+
+    def _apply_saved_state(self) -> None:
+        self.setWindowOpacity(self._settings.opacity / 100.0)
+        self.apply_language(self.lang, save=False)
+        self.apply_theme(self.theme.key, save=False)
+
+        if self._capture_mode == "roi" and self._roi_rect is not None:
+            left, top, width, height = self._roi_rect
+            self.worker.update_config(mode="roi", roi=(left, top, width, height))
+            self.mode_lbl.setText(tr(self.lang, "mode_roi", w=width, h=height))
+            self.reset_roi_btn.setVisible(True)
+        else:
+            self.mode_lbl.setText(tr(self.lang, "mode_window"))
+            self.reset_roi_btn.setVisible(False)
+
+    def _save_current_settings(self) -> None:
+        if not self._persist_settings:
+            return
+        pos = self.pos()
+        self._settings = AppSettings(
+            language=self.lang,
+            theme=self.theme.key,
+            opacity=self.opacity_slider.value(),
+            include_robots=self.robot_btn.isChecked(),
+            always_on_top=self.pin_btn.isChecked(),
+            capture_mode=self._capture_mode,
+            roi=list(self._roi_rect) if self._roi_rect else None,
+            window_pos=[int(pos.x()), int(pos.y())],
+        )
+        save_settings(self._settings)
+
+    def apply_language(self, lang: str, save: bool = True) -> None:
+        if lang not in SUPPORTED_LANGS:
+            lang = "en"
+        changed = lang != self.lang
+        self.lang = lang
+        self.solver = self._get_solver(lang)
+        self.matcher = self._get_matcher(lang)
+
+        if changed:
+            self._current_tags.clear()
+        if hasattr(self, "worker"):
+            self.worker.set_language(lang, self.matcher)
+
+        # Sync language dropdown
+        l_idx = self.lang_combo.findData(lang)
+        if l_idx >= 0 and self.lang_combo.currentIndex() != l_idx:
+            self.lang_combo.blockSignals(True)
+            self.lang_combo.setCurrentIndex(l_idx)
+            self.lang_combo.blockSignals(False)
+
+        # Update localized UI texts
+        self.setWindowTitle(tr(lang, "window_title"))
+        self.title_lbl.setText(tr(lang, "header_title"))
+        self.sub_lbl.setText(tr(lang, "header_sub", count=len(self.solver.operators)))
+        self.lang_combo.setToolTip(tr(lang, "lang_tip"))
+        self.pin_btn.setText(tr(lang, "always_on_top"))
+        self.refresh_btn.setToolTip(tr(lang, "refresh_tip"))
+        self.roi_btn.setText(tr(lang, "select_region"))
+        self.roi_btn.setToolTip(tr(lang, "select_region_tip"))
+        self.toggle_btn.setText(tr(lang, "stop_btn" if self._is_capturing else "start_btn"))
+        self.manual_toggle_btn.setText(tr(lang, "manual_tags"))
+        self.robot_btn.setText(tr(lang, "robots_pill"))
+        self.op_lbl.setText(tr(lang, "opacity"))
+        self.theme_combo.setToolTip(tr(lang, "theme_tip"))
+        self.reset_roi_btn.setText(tr(lang, "reset_roi"))
+        self.tags_title_lbl.setText(tr(lang, "detected_tags"))
+        self.clear_btn.setText(tr(lang, "clear"))
+        self.res_title_lbl.setText(tr(lang, "results_title"))
+
+        # Update localized theme dropdown labels
+        self.theme_combo.blockSignals(True)
+        for i in range(self.theme_combo.count()):
+            t_key = str(self.theme_combo.itemData(i))
+            self.theme_combo.setItemText(i, tr(lang, f"theme_{t_key}"))
+        self.theme_combo.blockSignals(False)
+
+        if self._capture_mode == "roi" and self._roi_rect is not None:
+            self.mode_lbl.setText(tr(lang, "mode_roi", w=self._roi_rect[2], h=self._roi_rect[3]))
+        else:
+            self.mode_lbl.setText(tr(lang, "mode_window"))
+
+        self.status_lbl.setText(tr(lang, self._last_status_key))
+        if not self._windows and self.win_combo.count() == 1:
+            self.win_combo.setItemText(0, tr(lang, "no_windows"))
+        self._rebuild_manual_tag_grid()
+        self._render_detected_tags()
+        self._recompute_results()
+
+        if save:
+            self._save_current_settings()
+
+    def apply_theme(self, theme_key: str, save: bool = True) -> None:
         t = THEMES.get(theme_key, THEMES["paper_light"])
         self.theme = t
         self.setStyleSheet(build_stylesheet(t))
 
-        # Sync theme dropdown silently
         idx = self.theme_combo.findData(t.key)
         if idx >= 0 and self.theme_combo.currentIndex() != idx:
             self.theme_combo.blockSignals(True)
@@ -498,11 +653,7 @@ class RecruitHelperWindow(QWidget):
             self.theme_combo.blockSignals(False)
 
         self.title_lbl.setStyleSheet(
-            f"font-size: 15px; font-weight: 800; color: {t.text_main}; background: transparent; border: none;"
-        )
-        self.badge_lbl.setStyleSheet(
-            f"background-color: {t.btn_bg}; color: {t.text_main}; font-size: 9px; "
-            f"font-weight: 800; padding: 2px 6px; border-radius: 4px; border: 1px solid {t.btn_border};"
+            f"font-size: 14.5px; font-weight: 800; color: {t.text_main}; background: transparent; border: none;"
         )
         self.sub_lbl.setStyleSheet(
             f"font-size: 10.5px; color: {t.text_sub}; background: transparent; border: none;"
@@ -527,30 +678,38 @@ class RecruitHelperWindow(QWidget):
         self.status_lbl.setStyleSheet(f"color: {t.text_sub}; font-size: 11px;")
         self.latency_lbl.setStyleSheet(f"color: {t.text_muted}; font-size: 10.5px; font-weight: 600;")
 
-        for tag, btn in self._manual_buttons.items():
-            btn.setStyleSheet(
-                f"QPushButton {{ font-size: 11px; padding: 4px 4px; border-radius: 5px; "
-                f"background: {t.btn_bg}; border: 1px solid {t.btn_border}; color: {t.btn_fg}; }}"
-                f"QPushButton:hover {{ border-color: {t.btn_hover_border}; }}"
-                f"QPushButton:checked {{ background: {t.primary_bg}; border-color: {t.primary_bg}; "
-                f"color: {t.primary_fg}; font-weight: 800; }}"
-            )
-
+        self._rebuild_manual_tag_grid()
         self._render_detected_tags()
         self._recompute_results()
+
+        if save:
+            self._save_current_settings()
+
+    def _on_language_changed(self, _idx: int) -> None:
+        code = self.lang_combo.currentData()
+        if code:
+            self.apply_language(str(code), save=True)
 
     def _on_theme_changed(self, _idx: int) -> None:
         key = self.theme_combo.currentData()
         if key:
-            self.apply_theme(str(key))
+            self.apply_theme(str(key), save=True)
+
+    def _on_robot_toggled(self, _checked: bool) -> None:
+        self._recompute_results()
+        self._save_current_settings()
 
     def _start_worker(self) -> None:
-        self.worker = CaptureWorker(self.matcher)
+        self.worker = CaptureWorker(self.lang, self.matcher)
         self.worker.ocr_ready.connect(self._on_ocr_ready)
         self.worker.tags_detected.connect(self._on_tags_detected)
-        self.worker.status_changed.connect(self.status_lbl.setText)
+        self.worker.status_key_changed.connect(self._on_status_key_changed)
         self.worker.error_occurred.connect(self._on_worker_error)
         self.worker.start()
+
+    def _on_status_key_changed(self, key: str) -> None:
+        self._last_status_key = key
+        self.status_lbl.setText(tr(self.lang, key))
 
     def _on_ocr_ready(self) -> None:
         self._ocr_loaded = True
@@ -568,6 +727,7 @@ class RecruitHelperWindow(QWidget):
     def _on_opacity_changed(self, value: int) -> None:
         self.setWindowOpacity(value / 100.0)
         self.opacity_val_lbl.setText(f"{value}%")
+        self._save_current_settings()
 
     def _refresh_windows(self, auto_select: bool = False) -> None:
         my_hwnd = int(self.winId())
@@ -588,7 +748,7 @@ class RecruitHelperWindow(QWidget):
                 selected_idx = i
 
         if not self._windows:
-            self.win_combo.addItem("열린 창 없음 — '영역 지정' 또는 새로고침(↻)", 0)
+            self.win_combo.addItem(tr(self.lang, "no_windows"), 0)
             selected_idx = 0
         elif selected_idx == -1:
             selected_idx = 0
@@ -609,42 +769,50 @@ class RecruitHelperWindow(QWidget):
             self.worker.update_config(hwnd=hwnd)
 
     def _open_region_selector(self) -> None:
-        self._region_overlay = RegionSelectorOverlay()
+        self._region_overlay = RegionSelectorOverlay(tr(self.lang, "roi_banner"))
         self._region_overlay.region_selected.connect(self._on_region_selected)
         self._region_overlay.show()
 
     def _on_region_selected(self, rect: tuple) -> None:
         left, top, width, height = rect
-        self.worker.update_config(mode="roi", roi=(left, top, width, height))
-        self.mode_lbl.setText(f"영역 {width}×{height}")
+        self._capture_mode = "roi"
+        self._roi_rect = (left, top, width, height)
+        self.worker.update_config(mode="roi", roi=self._roi_rect)
+        self.mode_lbl.setText(tr(self.lang, "mode_roi", w=width, h=height))
         self.reset_roi_btn.setVisible(True)
+        self._save_current_settings()
         if not self._is_capturing:
             self._toggle_capture()
 
     def _reset_to_window_mode(self) -> None:
+        self._capture_mode = "window"
         self.worker.update_config(mode="window")
-        self.mode_lbl.setText("창 전체")
+        self.mode_lbl.setText(tr(self.lang, "mode_window"))
         self.reset_roi_btn.setVisible(False)
+        self._save_current_settings()
 
     def _toggle_capture(self) -> None:
         self._is_capturing = not self._is_capturing
         self.worker.set_active(self._is_capturing)
         if self._is_capturing:
-            self.toggle_btn.setText("■  실시간 감지 중지")
+            self.toggle_btn.setText(tr(self.lang, "stop_btn"))
             self.toggle_btn.setObjectName("stopBtn")
             self.status_dot.setStyleSheet("color: #22C55E; font-size: 10px;")
-            self.status_lbl.setText("실시간 감지 중 · 3초 간격")
+            self._last_status_key = "status_running"
+            self.status_lbl.setText(tr(self.lang, "status_running"))
         else:
-            self.toggle_btn.setText("▶  실시간 감지 시작 (3초)")
+            self.toggle_btn.setText(tr(self.lang, "start_btn"))
             self.toggle_btn.setObjectName("primaryBtn")
             self.status_dot.setStyleSheet(f"color: {self.theme.text_muted}; font-size: 10px;")
-            self.status_lbl.setText("실시간 감지 일시정지")
+            self._last_status_key = "status_paused"
+            self.status_lbl.setText(tr(self.lang, "status_paused"))
         self.toggle_btn.style().unpolish(self.toggle_btn)
         self.toggle_btn.style().polish(self.toggle_btn)
 
     def _toggle_always_on_top(self, checked: bool) -> None:
         self.setWindowFlag(Qt.WindowType.WindowStaysOnTopHint, checked)
         self.show()
+        self._save_current_settings()
 
     def _toggle_manual_drawer(self, checked: bool) -> None:
         self.manual_frame.setVisible(checked)
@@ -681,7 +849,11 @@ class RecruitHelperWindow(QWidget):
     def _on_tags_detected(self, tags: list[str], raw_texts: list[str], elapsed_ms: float) -> None:
         self._last_raw_texts = raw_texts
         self.latency_lbl.setText(f"OCR {elapsed_ms:.0f}ms")
-        tooltip = "인식 원문: " + " | ".join(raw_texts[:15]) if raw_texts else "인식된 텍스트 없음"
+        tooltip = (
+            tr(self.lang, "raw_ocr_tip", raw=" | ".join(raw_texts[:15]))
+            if raw_texts
+            else tr(self.lang, "raw_ocr_empty")
+        )
         self.status_lbl.setToolTip(tooltip)
 
         if tags:
@@ -693,9 +865,10 @@ class RecruitHelperWindow(QWidget):
             self._render_detected_tags()
             self._recompute_results()
             self.status_dot.setStyleSheet("color: #22C55E; font-size: 10px;")
-            self.status_lbl.setText(f"감지 중 · 공개모집 태그 {len(tags)}개 인식")
+            self.status_lbl.setText(tr(self.lang, "status_detected", n=len(tags)))
         else:
-            self.status_lbl.setText("감지 중 · 공개모집 화면 대기 중")
+            self._last_status_key = "status_waiting"
+            self.status_lbl.setText(tr(self.lang, "status_waiting"))
 
     def _recompute_results(self) -> None:
         combos = self.solver.solve(
@@ -716,14 +889,15 @@ class RecruitHelperWindow(QWidget):
         self.tag_count_lbl.setText(f"{len(self._current_tags)} / 5")
 
         if not self._current_tags:
-            empty = QLabel("태그가 인식되면 여기에 표시됩니다 (또는 '수동 태그'로 테스트)")
+            empty = QLabel(tr(self.lang, "empty_tags_hint"))
             empty.setStyleSheet(
                 f"color: {t.text_muted}; font-size: 11px; padding: 4px 2px; background: transparent; border: none;"
             )
-            self.detected_tags_layout.addWidget(empty)
+            self.detected_tags_layout.addWidget(empty, 0, 0, 1, 3)
             return
 
-        for tag in self._current_tags:
+        cols = 3
+        for idx, tag in enumerate(self._current_tags):
             btn = QPushButton(f"{tag}  ×")
             if tag == self.solver.top_op_tag:
                 style = f"background: {t.rarity_6[4]}; border: 1px solid {t.rarity_6[0]}; color: {t.rarity_6[5]};"
@@ -737,8 +911,7 @@ class RecruitHelperWindow(QWidget):
                 f"QPushButton {{ {style} border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 700; }}"
             )
             btn.clicked.connect(lambda _c=False, tg=tag: self._remove_tag(tg))
-            self.detected_tags_layout.addWidget(btn)
-        self.detected_tags_layout.addStretch()
+            self.detected_tags_layout.addWidget(btn, idx // cols, idx % cols)
 
     def _render_results(self, combos: list[ComboResult]) -> None:
         while self.results_layout.count():
@@ -758,9 +931,9 @@ class RecruitHelperWindow(QWidget):
             gv.setSpacing(10)
 
             steps = [
-                ("01", "명일방주 공개모집 화면을 띄웁니다."),
-                ("02", "상단 창을 선택하거나 '영역 지정'으로 태그 5개 구역을 드래그하세요."),
-                ("03", "3초마다 자동 감지해 4★·5★·6★ 확정과 로봇 조합을 바로 알려줍니다."),
+                ("01", tr(self.lang, "step_1")),
+                ("02", tr(self.lang, "step_2")),
+                ("03", tr(self.lang, "step_3")),
             ]
             for num, text in steps:
                 row = QHBoxLayout()
@@ -784,15 +957,15 @@ class RecruitHelperWindow(QWidget):
             return
 
         if not combos:
-            self.combo_count_lbl.setText("확정 조합 0개")
+            self.combo_count_lbl.setText(tr(self.lang, "combo_zero"))
             card = QFrame()
             card.setObjectName("panelCard")
             v = QVBoxLayout(card)
             v.setContentsMargins(14, 14, 14, 14)
             v.setSpacing(5)
-            msg = QLabel("4성 이상 확정 조합이 없습니다")
+            msg = QLabel(tr(self.lang, "no_combo_title"))
             msg.setStyleSheet(f"color: {t.text_main}; font-size: 13px; font-weight: 700; background: transparent; border: none;")
-            sub = QLabel("태그 갱신(새로고침)을 사용하거나, 9시간 일반 모집을 진행하세요.")
+            sub = QLabel(tr(self.lang, "no_combo_sub"))
             sub.setStyleSheet(f"color: {t.text_sub}; font-size: 11.5px; background: transparent; border: none;")
             sub.setWordWrap(True)
             v.addWidget(msg)
@@ -801,13 +974,13 @@ class RecruitHelperWindow(QWidget):
             self.results_layout.addStretch()
             return
 
-        self.combo_count_lbl.setText(f"총 {len(combos)}개")
+        self.combo_count_lbl.setText(tr(self.lang, "combo_count", n=len(combos)))
 
         rarity_map = {
-            "6star": (t.rarity_6, "6★ 확정 · 고급 특별 채용"),
-            "5star": (t.rarity_5, "5★ 확정"),
-            "4star": (t.rarity_4, "4★ 이상 확정"),
-            "robot": (t.rarity_1, "1★ 로봇 확정"),
+            "6star": (t.rarity_6, tr(self.lang, "badge_6")),
+            "5star": (t.rarity_5, tr(self.lang, "badge_5")),
+            "4star": (t.rarity_4, tr(self.lang, "badge_4")),
+            "robot": (t.rarity_1, tr(self.lang, "badge_1")),
         }
 
         for combo in combos:
@@ -882,7 +1055,8 @@ class RecruitHelperWindow(QWidget):
                 )
             ops_html = " &nbsp;·&nbsp; ".join(op_parts)
             if hidden_count > 0:
-                ops_html += f" &nbsp;<span style='color:{t.text_muted};'>외 {hidden_count}명</span>"
+                more_txt = tr(self.lang, "more_ops", n=hidden_count)
+                ops_html += f" &nbsp;<span style='color:{t.text_muted};'>{more_txt}</span>"
 
             ops_lbl = QLabel(ops_html)
             ops_lbl.setTextFormat(Qt.TextFormat.RichText)
@@ -890,7 +1064,9 @@ class RecruitHelperWindow(QWidget):
             ops_lbl.setStyleSheet("font-size: 11.5px; background: transparent; border: none;")
             if hidden_count > 0:
                 full_list = ", ".join(f"{o.rarity}★ {o.name}" for o in combo.operators)
-                ops_lbl.setToolTip(f"전체 후보 ({len(combo.operators)}명): {full_list}")
+                ops_lbl.setToolTip(
+                    tr(self.lang, "full_pool_tip", n=len(combo.operators), list=full_list)
+                )
             cv.addWidget(ops_lbl)
 
             self.results_layout.addWidget(card)
@@ -898,6 +1074,7 @@ class RecruitHelperWindow(QWidget):
         self.results_layout.addStretch()
 
     def closeEvent(self, event) -> None:
+        self._save_current_settings()
         self.worker.shutdown()
         self.worker.wait(1500)
         super().closeEvent(event)

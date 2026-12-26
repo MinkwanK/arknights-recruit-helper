@@ -1,4 +1,4 @@
-"""Fetch official Arknights KR recruitment data from ArknightsGameData_YoStar."""
+"""Fetch official Arknights recruitment data for KR, EN, JP, and CN servers."""
 
 from __future__ import annotations
 
@@ -7,38 +7,106 @@ import re
 import urllib.request
 from pathlib import Path
 
-BASE_URLS = [
-    "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData_YoStar/main/ko_KR/gamedata/excel",
-    "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData_YoStar/master/ko_KR/gamedata/excel",
-]
-
-PROFESSION_KR = {
-    "PIONEER": "뱅가드",
-    "WARRIOR": "가드",
-    "TANK": "디펜더",
-    "SNIPER": "스나이퍼",
-    "CASTER": "캐스터",
-    "MEDIC": "메딕",
-    "SUPPORT": "서포터",
-    "SPECIAL": "스페셜리스트",
+SERVERS = {
+    "kr": {
+        "label": "KR (한국 서버)",
+        "source": "Kengxxiao/ArknightsGameData_YoStar (ko_KR)",
+        "base_urls": [
+            "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData_YoStar/main/ko_KR/gamedata/excel",
+            "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData_YoStar/master/ko_KR/gamedata/excel",
+        ],
+        "professions": {
+            "PIONEER": "뱅가드",
+            "WARRIOR": "가드",
+            "TANK": "디펜더",
+            "SNIPER": "스나이퍼",
+            "CASTER": "캐스터",
+            "MEDIC": "메딕",
+            "SUPPORT": "서포터",
+            "SPECIAL": "스페셜리스트",
+        },
+        "positions": {"MELEE": "근거리", "RANGED": "원거리"},
+        "name_aliases": {"샤미르": "샤마르"},
+    },
+    "en": {
+        "label": "EN (Global Server)",
+        "source": "Kengxxiao/ArknightsGameData_YoStar (en_US)",
+        "base_urls": [
+            "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData_YoStar/main/en_US/gamedata/excel",
+            "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData_YoStar/master/en_US/gamedata/excel",
+        ],
+        "professions": {
+            "PIONEER": "Vanguard",
+            "WARRIOR": "Guard",
+            "TANK": "Defender",
+            "SNIPER": "Sniper",
+            "CASTER": "Caster",
+            "MEDIC": "Medic",
+            "SUPPORT": "Supporter",
+            "SPECIAL": "Specialist",
+        },
+        "positions": {"MELEE": "Melee", "RANGED": "Ranged"},
+        "name_aliases": {"Justice Knight": "'Justice Knight'"},
+    },
+    "jp": {
+        "label": "JP (日本サーバー)",
+        "source": "Kengxxiao/ArknightsGameData_YoStar (ja_JP)",
+        "base_urls": [
+            "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData_YoStar/main/ja_JP/gamedata/excel",
+            "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData_YoStar/master/ja_JP/gamedata/excel",
+        ],
+        "professions": {
+            "PIONEER": "先鋒",
+            "WARRIOR": "前衛",
+            "TANK": "重装",
+            "SNIPER": "狙撃",
+            "CASTER": "術師",
+            "MEDIC": "医療",
+            "SUPPORT": "補助",
+            "SPECIAL": "特殊",
+        },
+        "positions": {"MELEE": "近距離", "RANGED": "遠距離"},
+        "name_aliases": {},
+    },
+    "cn": {
+        "label": "CN (国服)",
+        "source": "Kengxxiao/ArknightsGameData (zh_CN)",
+        "base_urls": [
+            "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/master/zh_CN/gamedata/excel",
+            "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/main/zh_CN/gamedata/excel",
+        ],
+        "professions": {
+            "PIONEER": "先锋",
+            "WARRIOR": "近卫",
+            "TANK": "重装",
+            "SNIPER": "狙击",
+            "CASTER": "术师",
+            "MEDIC": "医疗",
+            "SUPPORT": "辅助",
+            "SPECIAL": "特种",
+        },
+        "positions": {"MELEE": "近战位", "RANGED": "远程位"},
+        "name_aliases": {},
+    },
 }
 
-POSITION_KR = {
-    "MELEE": "근거리",
-    "RANGED": "원거리",
-}
+# Official Arknights tagIds in gacha_table.json (consistent across KR/EN/JP/CN)
+TAG_ID_TOP = 11
+TAG_ID_SENIOR = 14
+TAG_ID_STARTER = 17
+TAG_ID_ROBOT = 28
 
 
-def download_json(filename: str) -> dict:
+def download_json(base_urls: list[str], filename: str) -> dict:
     last_err: Exception | None = None
-    for base in BASE_URLS:
+    for base in base_urls:
         url = f"{base}/{filename}"
         try:
             req = urllib.request.Request(
                 url,
-                headers={"User-Agent": "ArknightsRecruitHelper/1.0"},
+                headers={"User-Agent": "ArknightsRecruitHelper/2.0"},
             )
-            with urllib.request.urlopen(req, timeout=30) as resp:
+            with urllib.request.urlopen(req, timeout=40) as resp:
                 return json.loads(resp.read().decode("utf-8"))
         except Exception as exc:
             last_err = exc
@@ -54,14 +122,8 @@ def parse_rarity(raw_rarity: str | int) -> int:
     return int(m.group(1))
 
 
-NAME_ALIASES = {
-    "샤미르": "샤마르",
-}
-
-
-def parse_recruit_detail(recruit_detail: str) -> set[str]:
+def parse_recruit_detail(recruit_detail: str, name_aliases: dict[str, str]) -> set[str]:
     """Extract recruitable operator names from gacha_table['recruitDetail']."""
-    # Strip rich text tags like <@rc.eml>...</> and normalize separators
     cleaned = re.sub(r"<[^>]+>", "", recruit_detail)
     cleaned = cleaned.replace("\\n", "\n")
 
@@ -73,55 +135,71 @@ def parse_recruit_detail(recruit_detail: str) -> set[str]:
             continue
         if "★" in line:
             in_pool_section = True
-            # Sometimes names appear on the same line after ★6, or on subsequent lines
+            # Handle lines like "★6" or "★★★★★★\nName1 / Name2" or inline "★6 Name1 / Name2"
             after_star = re.sub(r"^.*?★+\s*\d*\s*", "", line).strip()
             if after_star and "/" in after_star:
                 for part in after_star.split("/"):
                     n = part.strip()
                     if n:
-                        names.add(NAME_ALIASES.get(n, n))
+                        names.add(name_aliases.get(n, n))
             continue
         if in_pool_section:
-            if line.startswith("-") or "주의" in line or "확률" in line:
+            if line.startswith("-") or line.startswith("※") or line.startswith("*") or "公開求人でのみ" in line:
+                continue
+            # Skip explanatory prose lines that have no '/' separator and are very long
+            if "/" not in line and len(line) > 30:
                 continue
             for part in line.split("/"):
                 n = part.strip()
-                if n and len(n) <= 30:
-                    names.add(NAME_ALIASES.get(n, n))
+                if n and len(n) <= 35:
+                    names.add(name_aliases.get(n, n))
     return names
 
 
-def build_db() -> dict:
-    gacha_table = download_json("gacha_table.json")
-    char_table = download_json("character_table.json")
+def build_server_db(server_key: str) -> dict:
+    cfg = SERVERS[server_key]
+    gacha_table = download_json(cfg["base_urls"], "gacha_table.json")
+    char_table = download_json(cfg["base_urls"], "character_table.json")
 
     raw_tags = gacha_table.get("gachaTags", [])
+    tag_by_id = {int(t["tagId"]): t["tagName"].strip() for t in raw_tags if t.get("tagName")}
     tags = [t["tagName"].strip() for t in raw_tags if t.get("tagName")]
-    # Identify special qualification tags dynamically from gachaTags
     tag_set = set(tags)
-    top_op_tag = next((t for t in tags if "고급" in t and "채용" in t), "고급 특별 채용")
-    senior_op_tag = next((t for t in tags if "고급" not in t and "특별" in t and "채용" in t), "특별 채용")
-    starter_tag = next((t for t in tags if "신입" in t), "신입")
-    robot_tag = next((t for t in tags if "로봇" in t), "로봇")
+
+    top_op_tag = tag_by_id[TAG_ID_TOP]
+    senior_op_tag = tag_by_id[TAG_ID_SENIOR]
+    starter_tag = tag_by_id[TAG_ID_STARTER]
+    robot_tag = tag_by_id[TAG_ID_ROBOT]
 
     recruit_detail = gacha_table.get("recruitDetail", "")
-    recruitable_names = parse_recruit_detail(recruit_detail)
+    recruitable_names = parse_recruit_detail(recruit_detail, cfg["name_aliases"])
+    # Case-insensitive fallback map for EN minor casing quirks
+    recruitable_lower = {n.lower(): n for n in recruitable_names}
 
     operators: list[dict] = []
     seen_names: set[str] = set()
+    matched_recruit_names: set[str] = set()
 
     for char_id, info in char_table.items():
         if not char_id.startswith("char_"):
             continue
         name = (info.get("name") or "").strip()
-        if not name or name not in recruitable_names or name in seen_names:
+        if not name or name in seen_names:
+            continue
+
+        matched_key = None
+        if name in recruitable_names:
+            matched_key = name
+        elif name.lower() in recruitable_lower:
+            matched_key = recruitable_lower[name.lower()]
+        if not matched_key:
             continue
         if info.get("isNotObtainable"):
             continue
 
         rarity = parse_rarity(info.get("rarity", "TIER_1"))
-        profession = PROFESSION_KR.get(info.get("profession", ""), "")
-        position = POSITION_KR.get(info.get("position", ""), "")
+        profession = cfg["professions"].get(info.get("profession", ""), "")
+        position = cfg["positions"].get(info.get("position", ""), "")
         trait_tags = [t.strip() for t in (info.get("tagList") or []) if t and t.strip()]
 
         op_tags: list[str] = []
@@ -142,7 +220,6 @@ def build_db() -> dict:
         elif rarity == 1 and robot_tag not in op_tags:
             op_tags.append(robot_tag)
 
-        # Ensure all op tags exist in canonical tag list
         for t in op_tags:
             if t not in tag_set:
                 tags.append(t)
@@ -159,14 +236,16 @@ def build_db() -> dict:
             }
         )
         seen_names.add(name)
+        matched_recruit_names.add(matched_key)
 
     operators.sort(key=lambda o: (-o["rarity"], o["name"]))
-    missing = sorted(recruitable_names - seen_names)
+    missing = sorted(recruitable_names - matched_recruit_names)
     used_tags = {t for op in operators for t in op["tags"]}
     active_tags = [t for t in tags if t in used_tags]
 
     return {
-        "source": "Kengxxiao/ArknightsGameData_YoStar (ko_KR)",
+        "server": server_key,
+        "source": cfg["source"],
         "special_tags": {
             "top_operator": top_op_tag,
             "senior_operator": senior_op_tag,
@@ -181,15 +260,17 @@ def build_db() -> dict:
 
 def main() -> None:
     root = Path(__file__).resolve().parent.parent
-    out_path = root / "data" / "recruit_db.json"
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    db = build_db()
-    out_path.write_text(json.dumps(db, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Saved {len(db['operators'])} operators and {len(db['tags'])} tags to {out_path}")
-    print(f"Special tags: {db['special_tags']}")
-    print(f"Tags: {db['tags']}")
-    if db["unmatched_names"]:
-        print(f"Unmatched names ({len(db['unmatched_names'])}): {db['unmatched_names']}")
+    data_dir = root / "data"
+    data_dir.mkdir(parents=True, exist_ok=True)
+
+    for server_key in ("kr", "en", "jp", "cn"):
+        db = build_server_db(server_key)
+        out_path = data_dir / f"recruit_db_{server_key}.json"
+        out_path.write_text(json.dumps(db, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(
+            f"[{server_key.upper()}] Saved {len(db['operators'])} operators, {len(db['tags'])} tags "
+            f"(special={db['special_tags']}, unmatched={db['unmatched_names']})"
+        )
 
 
 if __name__ == "__main__":

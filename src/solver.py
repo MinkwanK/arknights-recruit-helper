@@ -1,4 +1,4 @@
-"""Arknights KR Public Recruitment database loader and exact combination solver."""
+"""Arknights multi-server (KR / EN / JP / CN) recruitment DB loader and exact solver."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ from itertools import combinations
 from pathlib import Path
 from typing import Iterable
 
+from src.i18n import tr
 from src.paths import get_data_path
 
 
@@ -32,11 +33,18 @@ class ComboResult:
 
 
 class RecruitSolver:
-    """Computes guaranteed 4★+, 5★+, 6★, and 1★ Robot recruitment combinations."""
+    """Computes guaranteed 4★+, 5★+, 6★, and 1★ Robot combinations for a specific server."""
 
-    def __init__(self, db_path: Path | None = None) -> None:
-        path = db_path or get_data_path("recruit_db.json")
+    def __init__(self, lang: str = "kr", db_path: Path | None = None) -> None:
+        self.lang = lang
+        if db_path is not None:
+            path = db_path
+        else:
+            candidate = get_data_path(f"recruit_db_{lang}.json")
+            path = candidate if candidate.exists() else get_data_path("recruit_db.json")
+
         raw = json.loads(path.read_text(encoding="utf-8"))
+        self.server: str = raw.get("server", lang)
 
         special = raw["special_tags"]
         self.top_op_tag: str = special["top_operator"]
@@ -58,13 +66,7 @@ class RecruitSolver:
         )
 
     def _match_operators(self, subset: tuple[str, ...]) -> list[Operator]:
-        """Return operators matching all tags in subset under Arknights rules.
-
-        Rules:
-        - 6★ operators ONLY appear when '고급 특별 채용' (Top Operator) is selected.
-        - At 9:00 recruitment time, 1★ and 2★ operators do NOT drop unless '로봇' or '신입'
-          is explicitly selected (at shorter recruitment time).
-        """
+        """Return operators matching all tags in subset under Arknights rules."""
         subset_set = set(subset)
         has_top = self.top_op_tag in subset_set
         has_robot = self.robot_tag in subset_set
@@ -76,7 +78,6 @@ class RecruitSolver:
                 continue
             if not subset_set.issubset(op.tags):
                 continue
-            # Exclude 1★/2★ from 9:00 pool unless explicitly targeting Robot/Starter
             if not has_robot and not has_starter and op.rarity <= 2:
                 continue
             matched.append(op)
@@ -91,7 +92,6 @@ class RecruitSolver:
         min_guaranteed_rarity: int = 4,
     ) -> list[ComboResult]:
         """Evaluate all 1..3-tag combinations and return guaranteed high-rarity combos."""
-        # Preserve input order while deduplicating and filtering to valid tags
         valid_tag_set = set(self.all_tags)
         unique_tags: list[str] = []
         for t in detected_tags:
@@ -100,6 +100,9 @@ class RecruitSolver:
 
         if not unique_tags:
             return []
+
+        time_9h = tr(self.lang, "time_9h")
+        time_350 = tr(self.lang, "time_350")
 
         results: list[ComboResult] = []
         max_k = min(3, len(unique_tags))
@@ -117,7 +120,6 @@ class RecruitSolver:
                 if has_robot:
                     if not include_robots:
                         continue
-                    # Only include pure 1★ robot combos (e.g. 로봇 alone or 로봇 + 직군/위치)
                     robots = [o for o in matched if o.rarity == 1]
                     if robots and len(robots) == len(matched):
                         results.append(
@@ -125,7 +127,7 @@ class RecruitSolver:
                                 tags=subset,
                                 min_rarity=1,
                                 max_rarity=1,
-                                recommended_time="3시간 50분",
+                                recommended_time=time_350,
                                 category="robot",
                                 operators=tuple(robots),
                             )
@@ -149,15 +151,15 @@ class RecruitSolver:
                         tags=subset,
                         min_rarity=min_r,
                         max_rarity=max_r,
-                        recommended_time="9시간 00분",
+                        recommended_time=time_9h,
                         category=category,
                         operators=tuple(matched),
                     )
                 )
 
-        # Prune redundant supersets that yield the exact same operator pool with more tags
+        # Keep minimal tag sets for each exact operator pool
         pruned: list[ComboResult] = []
-        by_op_ids: dict[tuple[str, ...], list[ComboResult]] = {}
+        by_op_ids: dict[tuple[str, tuple[str, ...]], list[ComboResult]] = {}
         for res in results:
             key = (res.category, tuple(o.id for o in res.operators))
             by_op_ids.setdefault(key, []).append(res)
@@ -165,13 +167,11 @@ class RecruitSolver:
         for group in by_op_ids.values():
             group.sort(key=lambda r: len(r.tags))
             min_len = len(group[0].tags)
-            # Keep only minimal tag sets that achieve this exact operator pool
             for r in group:
                 if len(r.tags) == min_len:
                     pruned.append(r)
 
         def sort_key(r: ComboResult) -> tuple:
-            # Order: 6★ > 5★ > 4★ > robot
             cat_rank = {"6star": 0, "5star": 1, "4star": 2, "robot": 3}[r.category]
             avg_r = sum(o.rarity for o in r.operators) / len(r.operators)
             return (cat_rank, -r.min_rarity, -r.max_rarity, -avg_r, len(r.tags), len(r.operators))

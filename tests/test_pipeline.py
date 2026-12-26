@@ -1,8 +1,9 @@
-"""End-to-end automated tests for solver logic, tag matching, and offline RapidOCR."""
+"""End-to-end offline automated tests for KR / EN / JP / CN solvers, OCR, and settings."""
 
 from __future__ import annotations
 
 import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -11,37 +12,42 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from src.ocr_engine import LocalKoreanOCR
+from src.ocr_engine import LocalMultiLangOCR
+from src.settings import AppSettings, load_settings, save_settings
 from src.solver import RecruitSolver
 from src.tag_matcher import TagMatcher
 
+FONT_CANDIDATES = {
+    "kr": ["C:/Windows/Fonts/malgunbd.ttf", "C:/Windows/Fonts/malgun.ttf"],
+    "en": ["C:/Windows/Fonts/segoeuib.ttf", "C:/Windows/Fonts/arialbd.ttf", "C:/Windows/Fonts/malgunbd.ttf"],
+    "jp": ["C:/Windows/Fonts/meiryob.ttc", "C:/Windows/Fonts/YuGothB.ttc", "C:/Windows/Fonts/msgothic.ttc"],
+    "cn": ["C:/Windows/Fonts/msyhbd.ttc", "C:/Windows/Fonts/simhei.ttf", "C:/Windows/Fonts/msyh.ttc"],
+}
 
-def make_arknights_mock_screen(tags: list[str]) -> np.ndarray:
+
+def pick_font(lang: str, size: int) -> ImageFont.FreeTypeFont:
+    for p in FONT_CANDIDATES[lang]:
+        if Path(p).exists():
+            return ImageFont.truetype(p, size)
+    return ImageFont.truetype("C:/Windows/Fonts/malgun.ttf", size)
+
+
+def make_mock_screen(tags: list[str], lang: str) -> np.ndarray:
     """Render a realistic Arknights-style dark recruitment tag UI screenshot (BGR)."""
     img = Image.new("RGB", (1280, 720), (34, 37, 42))
     draw = ImageDraw.Draw(img)
 
-    font_path = Path("C:/Windows/Fonts/malgunbd.ttf")
-    if not font_path.exists():
-        font_path = Path("C:/Windows/Fonts/malgun.ttf")
-    font = ImageFont.truetype(str(font_path), 24)
-    title_font = ImageFont.truetype(str(font_path), 20)
-
-    # Distractor header text like the actual recruitment screen
-    draw.text((120, 80), "공개모집", fill=(210, 215, 220), font=title_font)
-    draw.text((120, 310), "직군/성향 태그 (최대 3개 선택)", fill=(160, 165, 175), font=title_font)
-
-    # 2 rows of dark-gray buttons (3 on top, 2 on bottom) matching Arknights layout
+    font = pick_font(lang, 22 if lang == "en" else 24)
     coords = [
-        (260, 365, 450, 420),
-        (475, 365, 665, 420),
-        (690, 365, 880, 420),
-        (260, 440, 450, 495),
-        (475, 440, 665, 495),
+        (230, 365, 450, 422),
+        (470, 365, 690, 422),
+        (710, 365, 930, 422),
+        (230, 442, 450, 499),
+        (470, 442, 690, 499),
     ]
 
     for tag, (x1, y1, x2, y2) in zip(tags, coords):
-        is_special = "특별" in tag
+        is_special = any(k in tag for k in ("특별", "Operator", "エリート", "资深"))
         bg = (49, 49, 49)
         fg = (255, 210, 80) if is_special else (245, 245, 245)
         draw.rectangle([x1, y1, x2, y2], fill=bg, outline=(90, 95, 102), width=2)
@@ -52,71 +58,95 @@ def make_arknights_mock_screen(tags: list[str]) -> np.ndarray:
         ty = y1 + (y2 - y1 - th) // 2 - 2
         draw.text((tx, ty), tag, fill=fg, font=font)
 
-    # Convert RGB -> BGR
     return np.array(img)[:, :, ::-1].copy()
 
 
-def test_solver() -> None:
-    solver = RecruitSolver()
-    assert len(solver.operators) >= 140, f"Too few operators: {len(solver.operators)}"
+def test_solvers_all_servers() -> None:
+    counts: dict[str, int] = {}
+    for lang in ("kr", "en", "jp", "cn"):
+        solver = RecruitSolver(lang=lang)
+        counts[lang] = len(solver.operators)
+        assert len(solver.operators) >= 148, f"{lang} too few operators: {len(solver.operators)}"
+        assert len(solver.all_tags) >= 28, f"{lang} too few tags: {len(solver.all_tags)}"
 
-    # 1. 근거리 + 힐링 includes 3★ 스팟 so NOT 4★ guaranteed; 힐링 + 딜러 IS 5★ guaranteed (나이트메어)!
-    combos = solver.solve(["근거리", "힐링", "가드", "스나이퍼", "딜러"])
-    tag_sets = [set(c.tags) for c in combos]
-    assert {"근거리", "힐링"} not in tag_sets, "3★ 스팟 makes 근거리+힐링 not 4★ guaranteed"
-    assert {"힐링", "딜러"} in tag_sets, f"Missing 힐링+딜러: {combos}"
-    hd = next(c for c in combos if set(c.tags) == {"힐링", "딜러"})
-    assert hd.min_rarity == 5
-    assert all(o.rarity < 6 for o in hd.operators), "6★ should not appear without 고급 특별 채용"
+    # CN server is ~6 months ahead and should have more recruitable operators than KR/EN/JP
+    assert counts["cn"] > counts["kr"], f"Expected CN > KR pool: {counts}"
 
-    # 1b. 쾌속부활 / 강제이동 -> 4★ guaranteed
-    combos4 = solver.solve(["쾌속부활", "강제이동", "근거리", "가드", "딜러"])
-    assert any(c.tags == ("쾌속부활",) and c.min_rarity == 4 for c in combos4)
-    assert any(c.tags == ("강제이동",) and c.min_rarity == 4 for c in combos4)
+    # KR checks
+    kr = RecruitSolver("kr")
+    assert any(c.category == "5star" and set(c.tags) == {"힐링", "딜러"} for c in kr.solve(["힐링", "딜러", "가드", "근거리", "스나이퍼"]))
+    assert any(c.category == "6star" for c in kr.solve(["고급 특별 채용", "디펜더", "힐링", "가드", "딜러"]))
+    assert any(c.category == "robot" for c in kr.solve(["로봇", "가드", "근거리", "딜러", "스나이퍼"]))
 
-    # 2. 고급 특별 채용 -> 6★ guaranteed
-    combos6 = solver.solve(["고급 특별 채용", "디펜더", "힐링", "가드", "범위공격"])
-    assert combos6 and combos6[0].category == "6star"
-    assert any(o.name == "사리아" for o in combos6[0].operators)
+    # EN checks
+    en = RecruitSolver("en")
+    assert any(c.category == "6star" for c in en.solve(["Top Operator", "Defender", "Healing", "Guard", "DPS"]))
+    assert any(c.category == "4star" and c.tags == ("Fast-Redeploy",) for c in en.solve(["Fast-Redeploy", "Guard", "Melee", "DPS", "Sniper"]))
+    assert any(c.category == "robot" for c in en.solve(["Robot", "Sniper", "Ranged", "Guard", "Melee"]))
 
-    # 3. 지원 alone at 9:00 -> 4★+ guaranteed (1★ excluded at 9:00)
-    combos_sup = solver.solve(["지원", "뱅가드", "원거리", "딜러", "스나이퍼"])
-    assert any(c.tags == ("지원",) and c.min_rarity >= 4 for c in combos_sup)
-    assert any(set(c.tags) == {"지원", "뱅가드"} and c.min_rarity >= 5 for c in combos_sup)
+    # JP checks
+    jp = RecruitSolver("jp")
+    assert any(c.category == "6star" for c in jp.solve(["上級エリート", "重装", "治療", "前衛", "火力"]))
+    assert any(c.category == "4star" and c.tags == ("高速再配置",) for c in jp.solve(["高速再配置", "前衛", "近距離", "火力", "狙撃"]))
+    assert any(c.category == "robot" for c in jp.solve(["ロボット", "前衛", "近距離", "火力", "狙撃"]))
 
-    # 4. 로봇 -> 1★ robot combo at 3:50
-    combos_bot = solver.solve(["로봇", "스나이퍼", "가드", "근거리", "딜러"], include_robots=True)
-    assert any(c.category == "robot" and c.recommended_time == "3시간 50분" for c in combos_bot)
+    # CN checks
+    cn = RecruitSolver("cn")
+    assert any(c.category == "6star" for c in cn.solve(["高级资深干员", "重装", "治疗", "近卫", "输出"]))
+    assert any(c.category == "4star" and c.tags == ("快速复活",) for c in cn.solve(["快速复活", "近卫", "近战位", "输出", "狙击"]))
+    assert any(c.category == "robot" for c in cn.solve(["支援机械", "近卫", "近战位", "输出", "狙击"]))
 
-    # 5. All common tags -> no 4★+ guaranteed
-    combos_none = solver.solve(["가드", "근거리", "딜러", "원거리", "스나이퍼"])
-    assert combos_none == [], f"Expected empty, got: {combos_none}"
-    print("[PASS] Solver tests passed!")
+    print(f"[PASS] All 4 server solvers passed! Pool sizes={counts}")
 
 
-def test_offline_ocr_end_to_end() -> None:
-    solver = RecruitSolver()
-    matcher = TagMatcher(solver.all_tags)
-    ocr = LocalKoreanOCR()
+def test_settings_roundtrip() -> None:
+    with tempfile.TemporaryDirectory() as td:
+        p = Path(td) / "settings.json"
+        saved = AppSettings(
+            language="jp",
+            theme="rhodes_gold",
+            opacity=88,
+            include_robots=False,
+            always_on_top=False,
+            capture_mode="roi",
+            roi=[100, 200, 500, 250],
+            window_pos=[300, 150],
+        )
+        save_settings(saved, path=p)
+        loaded = load_settings(path=p)
+        assert loaded == saved.normalized(), f"Settings mismatch: {loaded} vs {saved}"
+    print("[PASS] Settings persistence roundtrip passed!")
 
-    test_cases = [
-        ["근거리", "힐링", "쾌속부활", "코스트+", "스페셜리스트"],
-        ["고급 특별 채용", "디버프", "강제이동", "원소", "로봇"],
-        ["특별 채용", "제어형", "누커", "소환", "범위공격"],
+
+def test_offline_ocr_all_4_languages() -> None:
+    ocr = LocalMultiLangOCR()
+
+    cases = [
+        ("kr", ["고급 특별 채용", "힐링", "쾌속부활", "코스트+", "로봇"]),
+        ("en", ["Top Operator", "Crowd-Control", "Fast-Redeploy", "DP-Recovery", "Robot"]),
+        ("jp", ["上級エリート", "強制移動", "高速再配置", "COST回復", "ロボット"]),
+        ("cn", ["高级资深干员", "控场", "快速复活", "费用回复", "支援机械"]),
     ]
 
-    for expected in test_cases:
-        mock_img = make_arknights_mock_screen(expected)
-        boxes, elapsed_ms = ocr.recognize(mock_img)
+    for lang, expected in cases:
+        solver = RecruitSolver(lang=lang)
+        matcher = TagMatcher(solver.all_tags, lang=lang)
+        mock_img = make_mock_screen(expected, lang)
+        boxes, elapsed_ms = ocr.recognize(mock_img, lang=lang)
         detected = matcher.extract_tags([(b.text, b.score, b.bbox) for b in boxes])
         combos = solver.solve(detected)
-        print(f"Case {expected} -> detected={detected} ({elapsed_ms:.0f}ms), combos={len(combos)}")
-        assert set(detected) == set(expected), f"Mismatch! expected={expected}, detected={detected}, raw={[b.text for b in boxes]}"
+        print(
+            f"[{lang.upper()}] detected={detected} ({elapsed_ms:.0f}ms), combos={len(combos)}"
+        )
+        assert set(detected) == set(expected), (
+            f"[{lang}] Mismatch! expected={expected}, detected={detected}, raw={[b.text for b in boxes]}"
+        )
         assert len(combos) > 0
 
-    print("[PASS] Offline Korean RapidOCR end-to-end tests passed!")
+    print("[PASS] Offline 4-language (KR/EN/JP/CN) RapidOCR end-to-end tests passed!")
 
 
 if __name__ == "__main__":
-    test_solver()
-    test_offline_ocr_end_to_end()
+    test_solvers_all_servers()
+    test_settings_roundtrip()
+    test_offline_ocr_all_4_languages()

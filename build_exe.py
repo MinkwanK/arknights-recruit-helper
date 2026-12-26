@@ -1,4 +1,4 @@
-"""Build a standalone Windows .exe for ArknightsRecruitHelper using PyInstaller."""
+"""Build a standalone Windows .exe for ArknightsRecruitHelper (KR/EN/JP/CN) using PyInstaller."""
 
 from __future__ import annotations
 
@@ -80,14 +80,23 @@ def main() -> int:
         f"{ROOT / 'assets' / 'app_icon.ico'};assets",
         "--add-data",
         f"{ROOT / 'assets' / 'app_icon.png'};assets",
-        # App data & offline Korean ONNX models
+        # 4-server official recruitment DBs
         "--add-data",
-        f"{ROOT / 'data' / 'recruit_db.json'};data",
+        f"{ROOT / 'data' / 'recruit_db_kr.json'};data",
+        "--add-data",
+        f"{ROOT / 'data' / 'recruit_db_en.json'};data",
+        "--add-data",
+        f"{ROOT / 'data' / 'recruit_db_jp.json'};data",
+        "--add-data",
+        f"{ROOT / 'data' / 'recruit_db_cn.json'};data",
+        # Offline ONNX OCR models (KR + EN/JP/CN multilingual)
         "--add-data",
         f"{ROOT / 'models' / 'ch_PP-OCRv5_det_mobile.onnx'};models",
         "--add-data",
         f"{ROOT / 'models' / 'korean_PP-OCRv5_rec_mobile.onnx'};models",
-        # RapidOCR required YAML metadata (without bundling unused default Chinese ONNX models)
+        "--add-data",
+        f"{ROOT / 'models' / 'PP-OCRv6_rec_small.onnx'};models",
+        # RapidOCR required YAML metadata
         "--add-data",
         f"{RAPIDOCR_DIR / 'config.yaml'};rapidocr",
         "--add-data",

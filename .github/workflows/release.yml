@@ -1,0 +1,59 @@
+name: Build and Release Windows EXE
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run 4-language offline solver & OCR tests
+        run: python tests/test_pipeline.py
+
+      - name: Build standalone Windows executable
+        run: python build_exe.py
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArknightsRecruitHelper-Windows
+          path: dist/ArknightsRecruitHelper.exe
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/ArknightsRecruitHelper.exe
+          generate_release_notes: true
+          body: |
+            ## Arknights Recruitment Local AI Helper (${{ github.ref_name }})
+
+            Built transparently on GitHub Actions directly from this repository's source code.
+
+            ### Highlights
+            - **4 Servers & Languages:** KR (`ko_KR`), EN/Global (`en_US`), JP (`ja_JP`), CN (`zh_CN`)
+            - **100% Offline Local AI:** Bundled ONNX OCR (`PP-OCRv5` Korean + `PP-OCRv6` EN/JP/CN) — zero internet required
+            - **Auto OS Language Detection & Persistent Settings:** Remembers language, theme, opacity, window position, and saved capture area (ROI)
+            - **4 Switchable Themes:** Paper Light (default), Amber Gold, Olive Dark, Espresso
+            - **Portable Single EXE:** Download `ArknightsRecruitHelper.exe` below and double-click to run!

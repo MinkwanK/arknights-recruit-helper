@@ -13,9 +13,11 @@ import numpy as np
 ARKNIGHTS_KEYWORDS = (
     "명일방주",
     "arknights",
+    "アークナイツ",
     "明日方舟",
     "gryphline",
     "hypergryph",
+    "yostar",
 )
 
 DWMWA_EXTENDED_FRAME_BOUNDS = 9
