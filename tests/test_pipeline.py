@@ -25,19 +25,20 @@ FONT_CANDIDATES = {
 }
 
 
-def pick_font(lang: str, size: int) -> ImageFont.FreeTypeFont:
+def pick_font(lang: str, size: int) -> ImageFont.FreeTypeFont | None:
     for p in FONT_CANDIDATES[lang]:
         if Path(p).exists():
             return ImageFont.truetype(p, size)
-    return ImageFont.truetype("C:/Windows/Fonts/malgun.ttf", size)
+    return None
 
 
-def make_mock_screen(tags: list[str], lang: str) -> np.ndarray:
+def make_mock_screen(tags: list[str], lang: str) -> np.ndarray | None:
     """Render a realistic Arknights-style dark recruitment tag UI screenshot (BGR)."""
+    font = pick_font(lang, 22 if lang == "en" else 24)
+    if font is None:
+        return None
     img = Image.new("RGB", (1280, 720), (34, 37, 42))
     draw = ImageDraw.Draw(img)
-
-    font = pick_font(lang, 22 if lang == "en" else 24)
     coords = [
         (230, 365, 450, 422),
         (470, 365, 690, 422),
@@ -96,7 +97,18 @@ def test_solvers_all_servers() -> None:
     assert any(c.category == "4star" and c.tags == ("快速复活",) for c in cn.solve(["快速复活", "近卫", "近战位", "输出", "狙击"]))
     assert any(c.category == "robot" for c in cn.solve(["支援机械", "近卫", "近战位", "输出", "狙击"]))
 
-    print(f"[PASS] All 4 server solvers passed! Pool sizes={counts}")
+    # Verify recruit-exclusive 4★+ flags exist across all 4 servers (Indra, Vulcan, Estelle, Purestream)
+    for lang in ("kr", "en", "jp", "cn"):
+        s = RecruitSolver(lang=lang)
+        excl_4plus = [o for o in s.operators if o.exclusive and o.rarity >= 4]
+        assert len(excl_4plus) >= 4, f"{lang} missing recruit-exclusive operators: {excl_4plus}"
+
+    # Verify Vulcan (디펜더+생존형, 5★ exclusive) and Purestream (힐링+지원, 4★+ exclusive) trigger has_exclusive_4plus
+    kr_excl = kr.solve(["디펜더", "생존형", "힐링", "지원", "로봇"])
+    assert any(c.category == "5star" and c.has_exclusive_4plus for c in kr_excl), "Expected 5★ exclusive Vulcan"
+    assert any(c.category == "4star" and c.has_exclusive_4plus for c in kr_excl), "Expected 4★+ exclusive Purestream"
+
+    print(f"[PASS] All 4 server solvers & exclusive flags passed! Pool sizes={counts}")
 
 
 def test_settings_roundtrip() -> None:
@@ -107,6 +119,7 @@ def test_settings_roundtrip() -> None:
             theme="rhodes_gold",
             opacity=88,
             include_robots=False,
+            sound_alert=False,
             always_on_top=False,
             capture_mode="roi",
             roi=[100, 200, 500, 250],
@@ -128,10 +141,15 @@ def test_offline_ocr_all_4_languages() -> None:
         ("cn", ["高级资深干员", "控场", "快速复活", "费用回复", "支援机械"]),
     ]
 
+    tested = 0
     for lang, expected in cases:
         solver = RecruitSolver(lang=lang)
         matcher = TagMatcher(solver.all_tags, lang=lang)
         mock_img = make_mock_screen(expected, lang)
+        if mock_img is None:
+            print(f"[{lang.upper()}] Skipped synthetic OCR (system font not installed on this runner)")
+            continue
+        tested += 1
         boxes, elapsed_ms = ocr.recognize(mock_img, lang=lang)
         detected = matcher.extract_tags([(b.text, b.score, b.bbox) for b in boxes])
         combos = solver.solve(detected)
@@ -143,7 +161,8 @@ def test_offline_ocr_all_4_languages() -> None:
         )
         assert len(combos) > 0
 
-    print("[PASS] Offline 4-language (KR/EN/JP/CN) RapidOCR end-to-end tests passed!")
+    assert tested >= 1, "At least EN OCR test must run!"
+    print(f"[PASS] Offline RapidOCR end-to-end tests passed ({tested}/4 languages rendered)!")
 
 
 if __name__ == "__main__":

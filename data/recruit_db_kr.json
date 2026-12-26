@@ -45,6 +45,7 @@
       "rarity": 6,
       "profession": "메딕",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "메딕",
@@ -59,6 +60,7 @@
       "rarity": 6,
       "profession": "스나이퍼",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "스나이퍼",
@@ -73,6 +75,7 @@
       "rarity": 6,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "가드",
@@ -87,6 +90,7 @@
       "rarity": 6,
       "profession": "서포터",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "서포터",
@@ -102,6 +106,7 @@
       "rarity": 6,
       "profession": "디펜더",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "디펜더",
@@ -117,6 +122,7 @@
       "rarity": 6,
       "profession": "캐스터",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "캐스터",
@@ -132,6 +138,7 @@
       "rarity": 6,
       "profession": "뱅가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "뱅가드",
@@ -146,6 +153,7 @@
       "rarity": 6,
       "profession": "디펜더",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "디펜더",
@@ -161,6 +169,7 @@
       "rarity": 6,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "가드",
@@ -175,6 +184,7 @@
       "rarity": 6,
       "profession": "뱅가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "뱅가드",
@@ -189,6 +199,7 @@
       "rarity": 6,
       "profession": "디펜더",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "디펜더",
@@ -204,6 +215,7 @@
       "rarity": 6,
       "profession": "메딕",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "메딕",
@@ -218,6 +230,7 @@
       "rarity": 6,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "가드",
@@ -231,6 +244,7 @@
       "rarity": 6,
       "profession": "스나이퍼",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "스나이퍼",
@@ -244,6 +258,7 @@
       "rarity": 6,
       "profession": "서포터",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "서포터",
@@ -259,6 +274,7 @@
       "rarity": 6,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "가드",
@@ -273,6 +289,7 @@
       "rarity": 6,
       "profession": "뱅가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "뱅가드",
@@ -287,6 +304,7 @@
       "rarity": 6,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "가드",
@@ -301,6 +319,7 @@
       "rarity": 6,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "가드",
@@ -315,6 +334,7 @@
       "rarity": 6,
       "profession": "스페셜리스트",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "스페셜리스트",
@@ -329,6 +349,7 @@
       "rarity": 6,
       "profession": "스나이퍼",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "스나이퍼",
@@ -342,6 +363,7 @@
       "rarity": 6,
       "profession": "스나이퍼",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "스나이퍼",
@@ -355,6 +377,7 @@
       "rarity": 6,
       "profession": "스페셜리스트",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "스페셜리스트",
@@ -370,6 +393,7 @@
       "rarity": 6,
       "profession": "디펜더",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "디펜더",
@@ -385,6 +409,7 @@
       "rarity": 6,
       "profession": "캐스터",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "캐스터",
@@ -399,6 +424,7 @@
       "rarity": 6,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "가드",
@@ -413,6 +439,7 @@
       "rarity": 6,
       "profession": "캐스터",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "캐스터",
@@ -427,6 +454,7 @@
       "rarity": 6,
       "profession": "스페셜리스트",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "스페셜리스트",
@@ -442,6 +470,7 @@
       "rarity": 6,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "가드",
@@ -456,6 +485,7 @@
       "rarity": 6,
       "profession": "디펜더",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "디펜더",
@@ -470,6 +500,7 @@
       "rarity": 5,
       "profession": "스나이퍼",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "스나이퍼",
@@ -483,6 +514,7 @@
       "rarity": 5,
       "profession": "서포터",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "서포터",
@@ -497,6 +529,7 @@
       "rarity": 5,
       "profession": "캐스터",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "캐스터",
@@ -512,6 +545,7 @@
       "rarity": 5,
       "profession": "디펜더",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "디펜더",
@@ -526,6 +560,7 @@
       "rarity": 5,
       "profession": "스페셜리스트",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "스페셜리스트",
@@ -540,6 +575,7 @@
       "rarity": 5,
       "profession": "캐스터",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "캐스터",
@@ -554,6 +590,7 @@
       "rarity": 5,
       "profession": "캐스터",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "캐스터",
@@ -567,6 +604,7 @@
       "rarity": 5,
       "profession": "뱅가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "뱅가드",
@@ -581,6 +619,7 @@
       "rarity": 5,
       "profession": "디펜더",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "디펜더",
@@ -595,6 +634,7 @@
       "rarity": 5,
       "profession": "스페셜리스트",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "스페셜리스트",
@@ -609,6 +649,7 @@
       "rarity": 5,
       "profession": "서포터",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "서포터",
@@ -623,6 +664,7 @@
       "rarity": 5,
       "profession": "스나이퍼",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "스나이퍼",
@@ -637,6 +679,7 @@
       "rarity": 5,
       "profession": "디펜더",
       "position": "근거리",
+      "exclusive": true,
       "tags": [
         "근거리",
         "디펜더",
@@ -652,6 +695,7 @@
       "rarity": 5,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "가드",
@@ -666,6 +710,7 @@
       "rarity": 5,
       "profession": "스나이퍼",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "스나이퍼",
@@ -679,6 +724,7 @@
       "rarity": 5,
       "profession": "캐스터",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "캐스터",
@@ -693,6 +739,7 @@
       "rarity": 5,
       "profession": "메딕",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "메딕",
@@ -706,6 +753,7 @@
       "rarity": 5,
       "profession": "서포터",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "서포터",
@@ -719,6 +767,7 @@
       "rarity": 5,
       "profession": "스나이퍼",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "스나이퍼",
@@ -733,6 +782,7 @@
       "rarity": 5,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "가드",
@@ -747,6 +797,7 @@
       "rarity": 5,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "가드",
@@ -761,6 +812,7 @@
       "rarity": 5,
       "profession": "디펜더",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "디펜더",
@@ -775,6 +827,7 @@
       "rarity": 5,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "가드",
@@ -789,6 +842,7 @@
       "rarity": 5,
       "profession": "스나이퍼",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "스나이퍼",
@@ -802,6 +856,7 @@
       "rarity": 5,
       "profession": "캐스터",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "캐스터",
@@ -815,6 +870,7 @@
       "rarity": 5,
       "profession": "스나이퍼",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "스나이퍼",
@@ -829,6 +885,7 @@
       "rarity": 5,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "가드",
@@ -843,6 +900,7 @@
       "rarity": 5,
       "profession": "스나이퍼",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "스나이퍼",
@@ -856,6 +914,7 @@
       "rarity": 5,
       "profession": "스페셜리스트",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "스페셜리스트",
@@ -870,6 +929,7 @@
       "rarity": 5,
       "profession": "뱅가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "뱅가드",
@@ -884,6 +944,7 @@
       "rarity": 5,
       "profession": "스페셜리스트",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "스페셜리스트",
@@ -898,6 +959,7 @@
       "rarity": 5,
       "profession": "메딕",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "메딕",
@@ -912,6 +974,7 @@
       "rarity": 5,
       "profession": "스페셜리스트",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "스페셜리스트",
@@ -926,6 +989,7 @@
       "rarity": 5,
       "profession": "메딕",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "메딕",
@@ -939,6 +1003,7 @@
       "rarity": 5,
       "profession": "스나이퍼",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "스나이퍼",
@@ -952,6 +1017,7 @@
       "rarity": 5,
       "profession": "서포터",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "서포터",
@@ -966,6 +1032,7 @@
       "rarity": 5,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": true,
       "tags": [
         "근거리",
         "가드",
@@ -980,6 +1047,7 @@
       "rarity": 5,
       "profession": "뱅가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "뱅가드",
@@ -994,6 +1062,7 @@
       "rarity": 5,
       "profession": "서포터",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "서포터",
@@ -1008,6 +1077,7 @@
       "rarity": 5,
       "profession": "스페셜리스트",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "스페셜리스트",
@@ -1022,6 +1092,7 @@
       "rarity": 5,
       "profession": "디펜더",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "디펜더",
@@ -1036,6 +1107,7 @@
       "rarity": 5,
       "profession": "스페셜리스트",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "스페셜리스트",
@@ -1050,6 +1122,7 @@
       "rarity": 5,
       "profession": "뱅가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "뱅가드",
@@ -1064,6 +1137,7 @@
       "rarity": 5,
       "profession": "뱅가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "뱅가드",
@@ -1078,6 +1152,7 @@
       "rarity": 5,
       "profession": "스나이퍼",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "스나이퍼",
@@ -1092,6 +1167,7 @@
       "rarity": 5,
       "profession": "서포터",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "서포터",
@@ -1105,6 +1181,7 @@
       "rarity": 5,
       "profession": "스나이퍼",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "스나이퍼",
@@ -1118,6 +1195,7 @@
       "rarity": 5,
       "profession": "메딕",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "메딕",
@@ -1132,6 +1210,7 @@
       "rarity": 5,
       "profession": "스나이퍼",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "스나이퍼",
@@ -1145,6 +1224,7 @@
       "rarity": 5,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "가드",
@@ -1158,6 +1238,7 @@
       "rarity": 5,
       "profession": "디펜더",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "디펜더",
@@ -1172,6 +1253,7 @@
       "rarity": 4,
       "profession": "디펜더",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "디펜더",
@@ -1185,6 +1267,7 @@
       "rarity": 4,
       "profession": "스페셜리스트",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "스페셜리스트",
@@ -1198,6 +1281,7 @@
       "rarity": 4,
       "profession": "캐스터",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "캐스터",
@@ -1211,6 +1295,7 @@
       "rarity": 4,
       "profession": "캐스터",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "캐스터",
@@ -1223,6 +1308,7 @@
       "rarity": 4,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "가드",
@@ -1236,6 +1322,7 @@
       "rarity": 4,
       "profession": "스페셜리스트",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "스페셜리스트",
@@ -1248,6 +1335,7 @@
       "rarity": 4,
       "profession": "디펜더",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "디펜더",
@@ -1260,6 +1348,7 @@
       "rarity": 4,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "가드",
@@ -1273,6 +1362,7 @@
       "rarity": 4,
       "profession": "뱅가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "뱅가드",
@@ -1286,6 +1376,7 @@
       "rarity": 4,
       "profession": "스나이퍼",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "스나이퍼",
@@ -1299,6 +1390,7 @@
       "rarity": 4,
       "profession": "스나이퍼",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "스나이퍼",
@@ -1312,6 +1404,7 @@
       "rarity": 4,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "가드",
@@ -1324,6 +1417,7 @@
       "rarity": 4,
       "profession": "메딕",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "메딕",
@@ -1336,6 +1430,7 @@
       "rarity": 4,
       "profession": "스나이퍼",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "스나이퍼",
@@ -1348,6 +1443,7 @@
       "rarity": 4,
       "profession": "디펜더",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "디펜더",
@@ -1360,6 +1456,7 @@
       "rarity": 4,
       "profession": "뱅가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "뱅가드",
@@ -1373,6 +1470,7 @@
       "rarity": 4,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "가드",
@@ -1385,6 +1483,7 @@
       "rarity": 4,
       "profession": "뱅가드",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "뱅가드",
@@ -1398,6 +1497,7 @@
       "rarity": 4,
       "profession": "스페셜리스트",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "스페셜리스트",
@@ -1410,6 +1510,7 @@
       "rarity": 4,
       "profession": "메딕",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "메딕",
@@ -1422,6 +1523,7 @@
       "rarity": 4,
       "profession": "뱅가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "뱅가드",
@@ -1435,6 +1537,7 @@
       "rarity": 4,
       "profession": "스나이퍼",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "스나이퍼",
@@ -1448,6 +1551,7 @@
       "rarity": 4,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "가드",
@@ -1460,6 +1564,7 @@
       "rarity": 4,
       "profession": "스나이퍼",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "스나이퍼",
@@ -1472,6 +1577,7 @@
       "rarity": 4,
       "profession": "서포터",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "서포터",
@@ -1484,6 +1590,7 @@
       "rarity": 4,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": true,
       "tags": [
         "근거리",
         "가드",
@@ -1497,6 +1604,7 @@
       "rarity": 4,
       "profession": "스나이퍼",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "스나이퍼",
@@ -1510,6 +1618,7 @@
       "rarity": 4,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "가드",
@@ -1523,6 +1632,7 @@
       "rarity": 4,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "가드",
@@ -1535,6 +1645,7 @@
       "rarity": 4,
       "profession": "스나이퍼",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "스나이퍼",
@@ -1548,6 +1659,7 @@
       "rarity": 4,
       "profession": "스페셜리스트",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "스페셜리스트",
@@ -1561,6 +1673,7 @@
       "rarity": 4,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "가드",
@@ -1574,6 +1687,7 @@
       "rarity": 4,
       "profession": "디펜더",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "디펜더",
@@ -1586,6 +1700,7 @@
       "rarity": 4,
       "profession": "캐스터",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "캐스터",
@@ -1599,6 +1714,7 @@
       "rarity": 4,
       "profession": "스나이퍼",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "스나이퍼",
@@ -1612,6 +1728,7 @@
       "rarity": 4,
       "profession": "메딕",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "메딕",
@@ -1624,6 +1741,7 @@
       "rarity": 4,
       "profession": "서포터",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "서포터",
@@ -1637,6 +1755,7 @@
       "rarity": 4,
       "profession": "메딕",
       "position": "원거리",
+      "exclusive": true,
       "tags": [
         "원거리",
         "메딕",
@@ -1650,6 +1769,7 @@
       "rarity": 4,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "가드",
@@ -1663,6 +1783,7 @@
       "rarity": 4,
       "profession": "캐스터",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "캐스터",
@@ -1676,6 +1797,7 @@
       "rarity": 3,
       "profession": "캐스터",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "캐스터",
@@ -1688,6 +1810,7 @@
       "rarity": 3,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "가드",
@@ -1701,6 +1824,7 @@
       "rarity": 3,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "가드",
@@ -1713,6 +1837,7 @@
       "rarity": 3,
       "profession": "뱅가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "뱅가드",
@@ -1725,6 +1850,7 @@
       "rarity": 3,
       "profession": "디펜더",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "디펜더",
@@ -1737,6 +1863,7 @@
       "rarity": 3,
       "profession": "캐스터",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "캐스터",
@@ -1749,6 +1876,7 @@
       "rarity": 3,
       "profession": "디펜더",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "디펜더",
@@ -1762,6 +1890,7 @@
       "rarity": 3,
       "profession": "스나이퍼",
       "position": "원거리",
+      "exclusive": true,
       "tags": [
         "원거리",
         "스나이퍼",
@@ -1774,6 +1903,7 @@
       "rarity": 3,
       "profession": "메딕",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "메딕",
@@ -1786,6 +1916,7 @@
       "rarity": 3,
       "profession": "서포터",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "서포터",
@@ -1798,6 +1929,7 @@
       "rarity": 3,
       "profession": "스나이퍼",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "스나이퍼",
@@ -1810,6 +1942,7 @@
       "rarity": 3,
       "profession": "스나이퍼",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "스나이퍼",
@@ -1822,6 +1955,7 @@
       "rarity": 3,
       "profession": "뱅가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "뱅가드",
@@ -1834,6 +1968,7 @@
       "rarity": 3,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "가드",
@@ -1847,6 +1982,7 @@
       "rarity": 3,
       "profession": "뱅가드",
       "position": "근거리",
+      "exclusive": false,
       "tags": [
         "근거리",
         "뱅가드",
@@ -1860,6 +1996,7 @@
       "rarity": 3,
       "profession": "메딕",
       "position": "원거리",
+      "exclusive": false,
       "tags": [
         "원거리",
         "메딕",
@@ -1872,6 +2009,7 @@
       "rarity": 2,
       "profession": "캐스터",
       "position": "원거리",
+      "exclusive": true,
       "tags": [
         "원거리",
         "캐스터",
@@ -1884,6 +2022,7 @@
       "rarity": 2,
       "profession": "디펜더",
       "position": "근거리",
+      "exclusive": true,
       "tags": [
         "근거리",
         "디펜더",
@@ -1896,6 +2035,7 @@
       "rarity": 2,
       "profession": "캐스터",
       "position": "원거리",
+      "exclusive": true,
       "tags": [
         "원거리",
         "캐스터",
@@ -1908,6 +2048,7 @@
       "rarity": 2,
       "profession": "스나이퍼",
       "position": "원거리",
+      "exclusive": true,
       "tags": [
         "원거리",
         "스나이퍼",
@@ -1920,6 +2061,7 @@
       "rarity": 2,
       "profession": "뱅가드",
       "position": "근거리",
+      "exclusive": true,
       "tags": [
         "근거리",
         "뱅가드",
@@ -1932,6 +2074,7 @@
       "rarity": 1,
       "profession": "뱅가드",
       "position": "근거리",
+      "exclusive": true,
       "tags": [
         "근거리",
         "뱅가드",
@@ -1945,6 +2088,7 @@
       "rarity": 1,
       "profession": "가드",
       "position": "근거리",
+      "exclusive": true,
       "tags": [
         "근거리",
         "가드",
@@ -1958,6 +2102,7 @@
       "rarity": 1,
       "profession": "디펜더",
       "position": "근거리",
+      "exclusive": true,
       "tags": [
         "근거리",
         "디펜더",
@@ -1971,6 +2116,7 @@
       "rarity": 1,
       "profession": "메딕",
       "position": "원거리",
+      "exclusive": true,
       "tags": [
         "원거리",
         "메딕",
@@ -1984,6 +2130,7 @@
       "rarity": 1,
       "profession": "서포터",
       "position": "원거리",
+      "exclusive": true,
       "tags": [
         "원거리",
         "서포터",
@@ -1997,6 +2144,7 @@
       "rarity": 1,
       "profession": "스페셜리스트",
       "position": "근거리",
+      "exclusive": true,
       "tags": [
         "근거리",
         "스페셜리스트",
@@ -2010,6 +2158,7 @@
       "rarity": 1,
       "profession": "스나이퍼",
       "position": "원거리",
+      "exclusive": true,
       "tags": [
         "원거리",
         "스나이퍼",

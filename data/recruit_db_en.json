@@ -45,6 +45,7 @@
       "rarity": 6,
       "profession": "Specialist",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Specialist",
@@ -59,6 +60,7 @@
       "rarity": 6,
       "profession": "Sniper",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Sniper",
@@ -72,6 +74,7 @@
       "rarity": 6,
       "profession": "Vanguard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Vanguard",
@@ -86,6 +89,7 @@
       "rarity": 6,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Guard",
@@ -100,6 +104,7 @@
       "rarity": 6,
       "profession": "Defender",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Defender",
@@ -115,6 +120,7 @@
       "rarity": 6,
       "profession": "Caster",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Caster",
@@ -129,6 +135,7 @@
       "rarity": 6,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Guard",
@@ -143,6 +150,7 @@
       "rarity": 6,
       "profession": "Defender",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Defender",
@@ -158,6 +166,7 @@
       "rarity": 6,
       "profession": "Sniper",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Sniper",
@@ -171,6 +180,7 @@
       "rarity": 6,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Guard",
@@ -185,6 +195,7 @@
       "rarity": 6,
       "profession": "Defender",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Defender",
@@ -199,6 +210,7 @@
       "rarity": 6,
       "profession": "Caster",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Caster",
@@ -213,6 +225,7 @@
       "rarity": 6,
       "profession": "Supporter",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Supporter",
@@ -228,6 +241,7 @@
       "rarity": 6,
       "profession": "Caster",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Caster",
@@ -243,6 +257,7 @@
       "rarity": 6,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Guard",
@@ -257,6 +272,7 @@
       "rarity": 6,
       "profession": "Defender",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Defender",
@@ -272,6 +288,7 @@
       "rarity": 6,
       "profession": "Medic",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Medic",
@@ -286,6 +303,7 @@
       "rarity": 6,
       "profession": "Specialist",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Specialist",
@@ -301,6 +319,7 @@
       "rarity": 6,
       "profession": "Sniper",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Sniper",
@@ -315,6 +334,7 @@
       "rarity": 6,
       "profession": "Vanguard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Vanguard",
@@ -329,6 +349,7 @@
       "rarity": 6,
       "profession": "Defender",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Defender",
@@ -344,6 +365,7 @@
       "rarity": 6,
       "profession": "Sniper",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Sniper",
@@ -357,6 +379,7 @@
       "rarity": 6,
       "profession": "Medic",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Medic",
@@ -371,6 +394,7 @@
       "rarity": 6,
       "profession": "Vanguard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Vanguard",
@@ -385,6 +409,7 @@
       "rarity": 6,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Guard",
@@ -399,6 +424,7 @@
       "rarity": 6,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Guard",
@@ -413,6 +439,7 @@
       "rarity": 6,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Guard",
@@ -426,6 +453,7 @@
       "rarity": 6,
       "profession": "Supporter",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Supporter",
@@ -441,6 +469,7 @@
       "rarity": 6,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Guard",
@@ -455,6 +484,7 @@
       "rarity": 6,
       "profession": "Specialist",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Specialist",
@@ -470,6 +500,7 @@
       "rarity": 5,
       "profession": "Sniper",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Sniper",
@@ -484,6 +515,7 @@
       "rarity": 5,
       "profession": "Sniper",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Sniper",
@@ -497,6 +529,7 @@
       "rarity": 5,
       "profession": "Sniper",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Sniper",
@@ -510,6 +543,7 @@
       "rarity": 5,
       "profession": "Defender",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Defender",
@@ -524,6 +558,7 @@
       "rarity": 5,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Guard",
@@ -538,6 +573,7 @@
       "rarity": 5,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Guard",
@@ -552,6 +588,7 @@
       "rarity": 5,
       "profession": "Caster",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Caster",
@@ -566,6 +603,7 @@
       "rarity": 5,
       "profession": "Sniper",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Sniper",
@@ -579,6 +617,7 @@
       "rarity": 5,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Guard",
@@ -593,6 +632,7 @@
       "rarity": 5,
       "profession": "Vanguard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Vanguard",
@@ -607,6 +647,7 @@
       "rarity": 5,
       "profession": "Specialist",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Specialist",
@@ -621,6 +662,7 @@
       "rarity": 5,
       "profession": "Defender",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Defender",
@@ -635,6 +677,7 @@
       "rarity": 5,
       "profession": "Vanguard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Vanguard",
@@ -649,6 +692,7 @@
       "rarity": 5,
       "profession": "Sniper",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Sniper",
@@ -662,6 +706,7 @@
       "rarity": 5,
       "profession": "Specialist",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Specialist",
@@ -676,6 +721,7 @@
       "rarity": 5,
       "profession": "Sniper",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Sniper",
@@ -690,6 +736,7 @@
       "rarity": 5,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Guard",
@@ -703,6 +750,7 @@
       "rarity": 5,
       "profession": "Supporter",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Supporter",
@@ -717,6 +765,7 @@
       "rarity": 5,
       "profession": "Sniper",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Sniper",
@@ -730,6 +779,7 @@
       "rarity": 5,
       "profession": "Defender",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Defender",
@@ -744,6 +794,7 @@
       "rarity": 5,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": true,
       "tags": [
         "Melee",
         "Guard",
@@ -758,6 +809,7 @@
       "rarity": 5,
       "profession": "Caster",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Caster",
@@ -771,6 +823,7 @@
       "rarity": 5,
       "profession": "Supporter",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Supporter",
@@ -785,6 +838,7 @@
       "rarity": 5,
       "profession": "Specialist",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Specialist",
@@ -799,6 +853,7 @@
       "rarity": 5,
       "profession": "Caster",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Caster",
@@ -812,6 +867,7 @@
       "rarity": 5,
       "profession": "Caster",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Caster",
@@ -826,6 +882,7 @@
       "rarity": 5,
       "profession": "Defender",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Defender",
@@ -840,6 +897,7 @@
       "rarity": 5,
       "profession": "Specialist",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Specialist",
@@ -854,6 +912,7 @@
       "rarity": 5,
       "profession": "Supporter",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Supporter",
@@ -868,6 +927,7 @@
       "rarity": 5,
       "profession": "Sniper",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Sniper",
@@ -882,6 +942,7 @@
       "rarity": 5,
       "profession": "Specialist",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Specialist",
@@ -896,6 +957,7 @@
       "rarity": 5,
       "profession": "Defender",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Defender",
@@ -910,6 +972,7 @@
       "rarity": 5,
       "profession": "Caster",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Caster",
@@ -925,6 +988,7 @@
       "rarity": 5,
       "profession": "Sniper",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Sniper",
@@ -938,6 +1002,7 @@
       "rarity": 5,
       "profession": "Supporter",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Supporter",
@@ -951,6 +1016,7 @@
       "rarity": 5,
       "profession": "Specialist",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Specialist",
@@ -965,6 +1031,7 @@
       "rarity": 5,
       "profession": "Sniper",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Sniper",
@@ -978,6 +1045,7 @@
       "rarity": 5,
       "profession": "Medic",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Medic",
@@ -992,6 +1060,7 @@
       "rarity": 5,
       "profession": "Vanguard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Vanguard",
@@ -1006,6 +1075,7 @@
       "rarity": 5,
       "profession": "Sniper",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Sniper",
@@ -1020,6 +1090,7 @@
       "rarity": 5,
       "profession": "Supporter",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Supporter",
@@ -1033,6 +1104,7 @@
       "rarity": 5,
       "profession": "Medic",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Medic",
@@ -1046,6 +1118,7 @@
       "rarity": 5,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Guard",
@@ -1060,6 +1133,7 @@
       "rarity": 5,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Guard",
@@ -1074,6 +1148,7 @@
       "rarity": 5,
       "profession": "Vanguard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Vanguard",
@@ -1088,6 +1163,7 @@
       "rarity": 5,
       "profession": "Supporter",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Supporter",
@@ -1102,6 +1178,7 @@
       "rarity": 5,
       "profession": "Defender",
       "position": "Melee",
+      "exclusive": true,
       "tags": [
         "Melee",
         "Defender",
@@ -1117,6 +1194,7 @@
       "rarity": 5,
       "profession": "Specialist",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Specialist",
@@ -1131,6 +1209,7 @@
       "rarity": 5,
       "profession": "Medic",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Medic",
@@ -1145,6 +1224,7 @@
       "rarity": 5,
       "profession": "Medic",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Medic",
@@ -1158,6 +1238,7 @@
       "rarity": 5,
       "profession": "Vanguard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Vanguard",
@@ -1172,6 +1253,7 @@
       "rarity": 4,
       "profession": "Sniper",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Sniper",
@@ -1184,6 +1266,7 @@
       "rarity": 4,
       "profession": "Sniper",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Sniper",
@@ -1197,6 +1280,7 @@
       "rarity": 4,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Guard",
@@ -1209,6 +1293,7 @@
       "rarity": 4,
       "profession": "Vanguard",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Vanguard",
@@ -1222,6 +1307,7 @@
       "rarity": 4,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Guard",
@@ -1234,6 +1320,7 @@
       "rarity": 4,
       "profession": "Defender",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Defender",
@@ -1246,6 +1333,7 @@
       "rarity": 4,
       "profession": "Caster",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Caster",
@@ -1259,6 +1347,7 @@
       "rarity": 4,
       "profession": "Defender",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Defender",
@@ -1271,6 +1360,7 @@
       "rarity": 4,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Guard",
@@ -1284,6 +1374,7 @@
       "rarity": 4,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Guard",
@@ -1297,6 +1388,7 @@
       "rarity": 4,
       "profession": "Supporter",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Supporter",
@@ -1309,6 +1401,7 @@
       "rarity": 4,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": true,
       "tags": [
         "Melee",
         "Guard",
@@ -1322,6 +1415,7 @@
       "rarity": 4,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Guard",
@@ -1335,6 +1429,7 @@
       "rarity": 4,
       "profession": "Caster",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Caster",
@@ -1347,6 +1442,7 @@
       "rarity": 4,
       "profession": "Specialist",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Specialist",
@@ -1360,6 +1456,7 @@
       "rarity": 4,
       "profession": "Caster",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Caster",
@@ -1373,6 +1470,7 @@
       "rarity": 4,
       "profession": "Defender",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Defender",
@@ -1386,6 +1484,7 @@
       "rarity": 4,
       "profession": "Caster",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Caster",
@@ -1399,6 +1498,7 @@
       "rarity": 4,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Guard",
@@ -1411,6 +1511,7 @@
       "rarity": 4,
       "profession": "Specialist",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Specialist",
@@ -1424,6 +1525,7 @@
       "rarity": 4,
       "profession": "Sniper",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Sniper",
@@ -1437,6 +1539,7 @@
       "rarity": 4,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Guard",
@@ -1450,6 +1553,7 @@
       "rarity": 4,
       "profession": "Defender",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Defender",
@@ -1462,6 +1566,7 @@
       "rarity": 4,
       "profession": "Sniper",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Sniper",
@@ -1475,6 +1580,7 @@
       "rarity": 4,
       "profession": "Sniper",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Sniper",
@@ -1488,6 +1594,7 @@
       "rarity": 4,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Guard",
@@ -1500,6 +1607,7 @@
       "rarity": 4,
       "profession": "Medic",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Medic",
@@ -1512,6 +1620,7 @@
       "rarity": 4,
       "profession": "Vanguard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Vanguard",
@@ -1525,6 +1634,7 @@
       "rarity": 4,
       "profession": "Medic",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Medic",
@@ -1537,6 +1647,7 @@
       "rarity": 4,
       "profession": "Sniper",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Sniper",
@@ -1550,6 +1661,7 @@
       "rarity": 4,
       "profession": "Supporter",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Supporter",
@@ -1563,6 +1675,7 @@
       "rarity": 4,
       "profession": "Medic",
       "position": "Ranged",
+      "exclusive": true,
       "tags": [
         "Ranged",
         "Medic",
@@ -1576,6 +1689,7 @@
       "rarity": 4,
       "profession": "Specialist",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Specialist",
@@ -1588,6 +1702,7 @@
       "rarity": 4,
       "profession": "Vanguard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Vanguard",
@@ -1601,6 +1716,7 @@
       "rarity": 4,
       "profession": "Specialist",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Specialist",
@@ -1613,6 +1729,7 @@
       "rarity": 4,
       "profession": "Sniper",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Sniper",
@@ -1626,6 +1743,7 @@
       "rarity": 4,
       "profession": "Medic",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Medic",
@@ -1638,6 +1756,7 @@
       "rarity": 4,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Guard",
@@ -1651,6 +1770,7 @@
       "rarity": 4,
       "profession": "Sniper",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Sniper",
@@ -1663,6 +1783,7 @@
       "rarity": 4,
       "profession": "Vanguard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Vanguard",
@@ -1676,6 +1797,7 @@
       "rarity": 3,
       "profession": "Sniper",
       "position": "Ranged",
+      "exclusive": true,
       "tags": [
         "Ranged",
         "Sniper",
@@ -1688,6 +1810,7 @@
       "rarity": 3,
       "profession": "Medic",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Medic",
@@ -1700,6 +1823,7 @@
       "rarity": 3,
       "profession": "Defender",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Defender",
@@ -1712,6 +1836,7 @@
       "rarity": 3,
       "profession": "Sniper",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Sniper",
@@ -1724,6 +1849,7 @@
       "rarity": 3,
       "profession": "Vanguard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Vanguard",
@@ -1736,6 +1862,7 @@
       "rarity": 3,
       "profession": "Medic",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Medic",
@@ -1748,6 +1875,7 @@
       "rarity": 3,
       "profession": "Sniper",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Sniper",
@@ -1760,6 +1888,7 @@
       "rarity": 3,
       "profession": "Caster",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Caster",
@@ -1772,6 +1901,7 @@
       "rarity": 3,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Guard",
@@ -1785,6 +1915,7 @@
       "rarity": 3,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Guard",
@@ -1797,6 +1928,7 @@
       "rarity": 3,
       "profession": "Supporter",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Supporter",
@@ -1809,6 +1941,7 @@
       "rarity": 3,
       "profession": "Vanguard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Vanguard",
@@ -1822,6 +1955,7 @@
       "rarity": 3,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Guard",
@@ -1835,6 +1969,7 @@
       "rarity": 3,
       "profession": "Defender",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Defender",
@@ -1848,6 +1983,7 @@
       "rarity": 3,
       "profession": "Caster",
       "position": "Ranged",
+      "exclusive": false,
       "tags": [
         "Ranged",
         "Caster",
@@ -1860,6 +1996,7 @@
       "rarity": 3,
       "profession": "Vanguard",
       "position": "Melee",
+      "exclusive": false,
       "tags": [
         "Melee",
         "Vanguard",
@@ -1872,6 +2009,7 @@
       "rarity": 2,
       "profession": "Caster",
       "position": "Ranged",
+      "exclusive": true,
       "tags": [
         "Ranged",
         "Caster",
@@ -1884,6 +2022,7 @@
       "rarity": 2,
       "profession": "Caster",
       "position": "Ranged",
+      "exclusive": true,
       "tags": [
         "Ranged",
         "Caster",
@@ -1896,6 +2035,7 @@
       "rarity": 2,
       "profession": "Defender",
       "position": "Melee",
+      "exclusive": true,
       "tags": [
         "Melee",
         "Defender",
@@ -1908,6 +2048,7 @@
       "rarity": 2,
       "profession": "Sniper",
       "position": "Ranged",
+      "exclusive": true,
       "tags": [
         "Ranged",
         "Sniper",
@@ -1920,6 +2061,7 @@
       "rarity": 2,
       "profession": "Vanguard",
       "position": "Melee",
+      "exclusive": true,
       "tags": [
         "Melee",
         "Vanguard",
@@ -1932,6 +2074,7 @@
       "rarity": 1,
       "profession": "Sniper",
       "position": "Ranged",
+      "exclusive": true,
       "tags": [
         "Ranged",
         "Sniper",
@@ -1945,6 +2088,7 @@
       "rarity": 1,
       "profession": "Vanguard",
       "position": "Melee",
+      "exclusive": true,
       "tags": [
         "Melee",
         "Vanguard",
@@ -1958,6 +2102,7 @@
       "rarity": 1,
       "profession": "Guard",
       "position": "Melee",
+      "exclusive": true,
       "tags": [
         "Melee",
         "Guard",
@@ -1971,6 +2116,7 @@
       "rarity": 1,
       "profession": "Defender",
       "position": "Melee",
+      "exclusive": true,
       "tags": [
         "Melee",
         "Defender",
@@ -1984,6 +2130,7 @@
       "rarity": 1,
       "profession": "Medic",
       "position": "Ranged",
+      "exclusive": true,
       "tags": [
         "Ranged",
         "Medic",
@@ -1997,6 +2144,7 @@
       "rarity": 1,
       "profession": "Supporter",
       "position": "Ranged",
+      "exclusive": true,
       "tags": [
         "Ranged",
         "Supporter",
@@ -2010,6 +2158,7 @@
       "rarity": 1,
       "profession": "Specialist",
       "position": "Melee",
+      "exclusive": true,
       "tags": [
         "Melee",
         "Specialist",

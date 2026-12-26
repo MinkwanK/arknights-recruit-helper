@@ -53,7 +53,10 @@ jobs:
 
             ### Highlights
             - **4 Servers & Languages:** KR (`ko_KR`), EN/Global (`en_US`), JP (`ja_JP`), CN (`zh_CN`)
+            - **5★ / 6★ Alert Chime & Banner:** Instant sound + visual highlight when a 5★ or 6★ guaranteed combo appears (prevents accidental tag refresh!)
+            - **Recruitment-Exclusive Operator Badges:** Clearly flags recruitment-only operators (`Indra`, `Vulcan`, `Estelle`, `Purestream`)
+            - **Global Hotkeys:** `F8` toggle live scan · `F9` show/hide overlay
             - **100% Offline Local AI:** Bundled ONNX OCR (`PP-OCRv5` Korean + `PP-OCRv6` EN/JP/CN) — zero internet required
-            - **Auto OS Language Detection & Persistent Settings:** Remembers language, theme, opacity, window position, and saved capture area (ROI)
+            - **Auto OS Language Detection & Persistent Settings:** Remembers language, theme, opacity, sound alert, window position, and saved capture area (ROI)
             - **4 Switchable Themes:** Paper Light (default), Amber Gold, Olive Dark, Espresso
             - **Portable Single EXE:** Download `ArknightsRecruitHelper.exe` below and double-click to run!

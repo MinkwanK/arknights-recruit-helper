@@ -25,6 +25,7 @@ class AppSettings:
     theme: str = "paper_light"
     opacity: int = 96
     include_robots: bool = True
+    sound_alert: bool = True
     always_on_top: bool = True
     capture_mode: str = "window"  # "window" or "roi"
     roi: list[int] | None = None  # [left, top, width, height]
@@ -47,6 +48,7 @@ class AppSettings:
             theme=self.theme or "paper_light",
             opacity=opacity,
             include_robots=bool(self.include_robots),
+            sound_alert=bool(self.sound_alert),
             always_on_top=bool(self.always_on_top),
             capture_mode=mode,
             roi=[int(v) for v in roi] if roi else None,
@@ -65,6 +67,7 @@ def load_settings(path: Path | None = None) -> AppSettings:
             theme=raw.get("theme", "paper_light"),
             opacity=raw.get("opacity", 96),
             include_robots=raw.get("include_robots", True),
+            sound_alert=raw.get("sound_alert", True),
             always_on_top=raw.get("always_on_top", True),
             capture_mode=raw.get("capture_mode", "window"),
             roi=raw.get("roi"),

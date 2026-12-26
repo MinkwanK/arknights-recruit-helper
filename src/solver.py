@@ -20,6 +20,7 @@ class Operator:
     profession: str
     position: str
     tags: frozenset[str]
+    exclusive: bool = False
 
 
 @dataclass(frozen=True)
@@ -30,6 +31,10 @@ class ComboResult:
     recommended_time: str
     category: str  # "6star", "5star", "4star", "robot"
     operators: tuple[Operator, ...]
+
+    @property
+    def has_exclusive_4plus(self) -> bool:
+        return any(op.exclusive and op.rarity >= 4 for op in self.operators)
 
 
 class RecruitSolver:
@@ -61,6 +66,7 @@ class RecruitSolver:
                 profession=item["profession"],
                 position=item["position"],
                 tags=frozenset(item["tags"]),
+                exclusive=bool(item.get("exclusive", False)),
             )
             for item in raw["operators"]
         )

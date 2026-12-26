@@ -45,6 +45,7 @@
       "rarity": 6,
       "profession": "特殊",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "特殊",
@@ -59,6 +60,7 @@
       "rarity": 6,
       "profession": "狙撃",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "狙撃",
@@ -72,6 +74,7 @@
       "rarity": 6,
       "profession": "術師",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "術師",
@@ -86,6 +89,7 @@
       "rarity": 6,
       "profession": "特殊",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "特殊",
@@ -101,6 +105,7 @@
       "rarity": 6,
       "profession": "狙撃",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "狙撃",
@@ -114,6 +119,7 @@
       "rarity": 6,
       "profession": "術師",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "術師",
@@ -128,6 +134,7 @@
       "rarity": 6,
       "profession": "先鋒",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "先鋒",
@@ -142,6 +149,7 @@
       "rarity": 6,
       "profession": "重装",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "重装",
@@ -157,6 +165,7 @@
       "rarity": 6,
       "profession": "医療",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "医療",
@@ -171,6 +180,7 @@
       "rarity": 6,
       "profession": "狙撃",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "狙撃",
@@ -184,6 +194,7 @@
       "rarity": 6,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "前衛",
@@ -198,6 +209,7 @@
       "rarity": 6,
       "profession": "先鋒",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "先鋒",
@@ -212,6 +224,7 @@
       "rarity": 6,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "前衛",
@@ -226,6 +239,7 @@
       "rarity": 6,
       "profession": "補助",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "補助",
@@ -241,6 +255,7 @@
       "rarity": 6,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "前衛",
@@ -254,6 +269,7 @@
       "rarity": 6,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "前衛",
@@ -268,6 +284,7 @@
       "rarity": 6,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "前衛",
@@ -282,6 +299,7 @@
       "rarity": 6,
       "profession": "医療",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "医療",
@@ -296,6 +314,7 @@
       "rarity": 6,
       "profession": "先鋒",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "先鋒",
@@ -310,6 +329,7 @@
       "rarity": 6,
       "profession": "特殊",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "特殊",
@@ -325,6 +345,7 @@
       "rarity": 6,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "前衛",
@@ -339,6 +360,7 @@
       "rarity": 6,
       "profession": "重装",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "重装",
@@ -354,6 +376,7 @@
       "rarity": 6,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "前衛",
@@ -368,6 +391,7 @@
       "rarity": 6,
       "profession": "重装",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "重装",
@@ -382,6 +406,7 @@
       "rarity": 6,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "前衛",
@@ -396,6 +421,7 @@
       "rarity": 6,
       "profession": "補助",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "補助",
@@ -411,6 +437,7 @@
       "rarity": 6,
       "profession": "重装",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "重装",
@@ -426,6 +453,7 @@
       "rarity": 6,
       "profession": "術師",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "術師",
@@ -441,6 +469,7 @@
       "rarity": 6,
       "profession": "重装",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "重装",
@@ -456,6 +485,7 @@
       "rarity": 6,
       "profession": "狙撃",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "狙撃",
@@ -470,6 +500,7 @@
       "rarity": 5,
       "profession": "術師",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "術師",
@@ -483,6 +514,7 @@
       "rarity": 5,
       "profession": "狙撃",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "狙撃",
@@ -496,6 +528,7 @@
       "rarity": 5,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "前衛",
@@ -510,6 +543,7 @@
       "rarity": 5,
       "profession": "重装",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "重装",
@@ -524,6 +558,7 @@
       "rarity": 5,
       "profession": "狙撃",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "狙撃",
@@ -537,6 +572,7 @@
       "rarity": 5,
       "profession": "狙撃",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "狙撃",
@@ -551,6 +587,7 @@
       "rarity": 5,
       "profession": "狙撃",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "狙撃",
@@ -564,6 +601,7 @@
       "rarity": 5,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": true,
       "tags": [
         "近距離",
         "前衛",
@@ -578,6 +616,7 @@
       "rarity": 5,
       "profession": "補助",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "補助",
@@ -592,6 +631,7 @@
       "rarity": 5,
       "profession": "医療",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "医療",
@@ -605,6 +645,7 @@
       "rarity": 5,
       "profession": "特殊",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "特殊",
@@ -619,6 +660,7 @@
       "rarity": 5,
       "profession": "重装",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "重装",
@@ -633,6 +675,7 @@
       "rarity": 5,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "前衛",
@@ -647,6 +690,7 @@
       "rarity": 5,
       "profession": "狙撃",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "狙撃",
@@ -660,6 +704,7 @@
       "rarity": 5,
       "profession": "特殊",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "特殊",
@@ -674,6 +719,7 @@
       "rarity": 5,
       "profession": "先鋒",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "先鋒",
@@ -688,6 +734,7 @@
       "rarity": 5,
       "profession": "特殊",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "特殊",
@@ -702,6 +749,7 @@
       "rarity": 5,
       "profession": "先鋒",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "先鋒",
@@ -716,6 +764,7 @@
       "rarity": 5,
       "profession": "特殊",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "特殊",
@@ -730,6 +779,7 @@
       "rarity": 5,
       "profession": "重装",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "重装",
@@ -744,6 +794,7 @@
       "rarity": 5,
       "profession": "補助",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "補助",
@@ -758,6 +809,7 @@
       "rarity": 5,
       "profession": "狙撃",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "狙撃",
@@ -771,6 +823,7 @@
       "rarity": 5,
       "profession": "医療",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "医療",
@@ -784,6 +837,7 @@
       "rarity": 5,
       "profession": "狙撃",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "狙撃",
@@ -798,6 +852,7 @@
       "rarity": 5,
       "profession": "補助",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "補助",
@@ -811,6 +866,7 @@
       "rarity": 5,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "前衛",
@@ -825,6 +881,7 @@
       "rarity": 5,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "前衛",
@@ -839,6 +896,7 @@
       "rarity": 5,
       "profession": "先鋒",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "先鋒",
@@ -853,6 +911,7 @@
       "rarity": 5,
       "profession": "補助",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "補助",
@@ -867,6 +926,7 @@
       "rarity": 5,
       "profession": "先鋒",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "先鋒",
@@ -881,6 +941,7 @@
       "rarity": 5,
       "profession": "術師",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "術師",
@@ -896,6 +957,7 @@
       "rarity": 5,
       "profession": "重装",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "重装",
@@ -910,6 +972,7 @@
       "rarity": 5,
       "profession": "術師",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "術師",
@@ -924,6 +987,7 @@
       "rarity": 5,
       "profession": "狙撃",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "狙撃",
@@ -938,6 +1002,7 @@
       "rarity": 5,
       "profession": "医療",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "医療",
@@ -952,6 +1017,7 @@
       "rarity": 5,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "前衛",
@@ -965,6 +1031,7 @@
       "rarity": 5,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "前衛",
@@ -979,6 +1046,7 @@
       "rarity": 5,
       "profession": "狙撃",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "狙撃",
@@ -992,6 +1060,7 @@
       "rarity": 5,
       "profession": "補助",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "補助",
@@ -1005,6 +1074,7 @@
       "rarity": 5,
       "profession": "狙撃",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "狙撃",
@@ -1018,6 +1088,7 @@
       "rarity": 5,
       "profession": "特殊",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "特殊",
@@ -1032,6 +1103,7 @@
       "rarity": 5,
       "profession": "補助",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "補助",
@@ -1046,6 +1118,7 @@
       "rarity": 5,
       "profession": "狙撃",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "狙撃",
@@ -1060,6 +1133,7 @@
       "rarity": 5,
       "profession": "重装",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "重装",
@@ -1074,6 +1148,7 @@
       "rarity": 5,
       "profession": "先鋒",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "先鋒",
@@ -1088,6 +1163,7 @@
       "rarity": 5,
       "profession": "術師",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "術師",
@@ -1101,6 +1177,7 @@
       "rarity": 5,
       "profession": "術師",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "術師",
@@ -1115,6 +1192,7 @@
       "rarity": 5,
       "profession": "特殊",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "特殊",
@@ -1129,6 +1207,7 @@
       "rarity": 5,
       "profession": "特殊",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "特殊",
@@ -1143,6 +1222,7 @@
       "rarity": 5,
       "profession": "医療",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "医療",
@@ -1157,6 +1237,7 @@
       "rarity": 5,
       "profession": "重装",
       "position": "近距離",
+      "exclusive": true,
       "tags": [
         "近距離",
         "重装",
@@ -1172,6 +1253,7 @@
       "rarity": 4,
       "profession": "狙撃",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "狙撃",
@@ -1184,6 +1266,7 @@
       "rarity": 4,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "前衛",
@@ -1196,6 +1279,7 @@
       "rarity": 4,
       "profession": "狙撃",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "狙撃",
@@ -1209,6 +1293,7 @@
       "rarity": 4,
       "profession": "補助",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "補助",
@@ -1221,6 +1306,7 @@
       "rarity": 4,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "前衛",
@@ -1234,6 +1320,7 @@
       "rarity": 4,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": true,
       "tags": [
         "近距離",
         "前衛",
@@ -1247,6 +1334,7 @@
       "rarity": 4,
       "profession": "術師",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "術師",
@@ -1260,6 +1348,7 @@
       "rarity": 4,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "前衛",
@@ -1273,6 +1362,7 @@
       "rarity": 4,
       "profession": "術師",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "術師",
@@ -1285,6 +1375,7 @@
       "rarity": 4,
       "profession": "重装",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "重装",
@@ -1297,6 +1388,7 @@
       "rarity": 4,
       "profession": "重装",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "重装",
@@ -1310,6 +1402,7 @@
       "rarity": 4,
       "profession": "特殊",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "特殊",
@@ -1323,6 +1416,7 @@
       "rarity": 4,
       "profession": "術師",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "術師",
@@ -1336,6 +1430,7 @@
       "rarity": 4,
       "profession": "特殊",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "特殊",
@@ -1348,6 +1443,7 @@
       "rarity": 4,
       "profession": "狙撃",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "狙撃",
@@ -1361,6 +1457,7 @@
       "rarity": 4,
       "profession": "特殊",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "特殊",
@@ -1374,6 +1471,7 @@
       "rarity": 4,
       "profession": "狙撃",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "狙撃",
@@ -1387,6 +1485,7 @@
       "rarity": 4,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "前衛",
@@ -1399,6 +1498,7 @@
       "rarity": 4,
       "profession": "先鋒",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "先鋒",
@@ -1412,6 +1512,7 @@
       "rarity": 4,
       "profession": "医療",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "医療",
@@ -1424,6 +1525,7 @@
       "rarity": 4,
       "profession": "医療",
       "position": "遠距離",
+      "exclusive": true,
       "tags": [
         "遠距離",
         "医療",
@@ -1437,6 +1539,7 @@
       "rarity": 4,
       "profession": "先鋒",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "先鋒",
@@ -1450,6 +1553,7 @@
       "rarity": 4,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "前衛",
@@ -1463,6 +1567,7 @@
       "rarity": 4,
       "profession": "重装",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "重装",
@@ -1475,6 +1580,7 @@
       "rarity": 4,
       "profession": "狙撃",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "狙撃",
@@ -1488,6 +1594,7 @@
       "rarity": 4,
       "profession": "医療",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "医療",
@@ -1500,6 +1607,7 @@
       "rarity": 4,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "前衛",
@@ -1512,6 +1620,7 @@
       "rarity": 4,
       "profession": "先鋒",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "先鋒",
@@ -1525,6 +1634,7 @@
       "rarity": 4,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "前衛",
@@ -1538,6 +1648,7 @@
       "rarity": 4,
       "profession": "術師",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "術師",
@@ -1551,6 +1662,7 @@
       "rarity": 4,
       "profession": "補助",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "補助",
@@ -1564,6 +1676,7 @@
       "rarity": 4,
       "profession": "重装",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "重装",
@@ -1576,6 +1689,7 @@
       "rarity": 4,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "前衛",
@@ -1589,6 +1703,7 @@
       "rarity": 4,
       "profession": "医療",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "医療",
@@ -1601,6 +1716,7 @@
       "rarity": 4,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "前衛",
@@ -1613,6 +1729,7 @@
       "rarity": 4,
       "profession": "狙撃",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "狙撃",
@@ -1626,6 +1743,7 @@
       "rarity": 4,
       "profession": "狙撃",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "狙撃",
@@ -1639,6 +1757,7 @@
       "rarity": 4,
       "profession": "特殊",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "特殊",
@@ -1651,6 +1770,7 @@
       "rarity": 4,
       "profession": "狙撃",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "狙撃",
@@ -1663,6 +1783,7 @@
       "rarity": 4,
       "profession": "先鋒",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "先鋒",
@@ -1676,6 +1797,7 @@
       "rarity": 3,
       "profession": "狙撃",
       "position": "遠距離",
+      "exclusive": true,
       "tags": [
         "遠距離",
         "狙撃",
@@ -1688,6 +1810,7 @@
       "rarity": 3,
       "profession": "医療",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "医療",
@@ -1700,6 +1823,7 @@
       "rarity": 3,
       "profession": "補助",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "補助",
@@ -1712,6 +1836,7 @@
       "rarity": 3,
       "profession": "狙撃",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "狙撃",
@@ -1724,6 +1849,7 @@
       "rarity": 3,
       "profession": "狙撃",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "狙撃",
@@ -1736,6 +1862,7 @@
       "rarity": 3,
       "profession": "術師",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "術師",
@@ -1748,6 +1875,7 @@
       "rarity": 3,
       "profession": "重装",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "重装",
@@ -1761,6 +1889,7 @@
       "rarity": 3,
       "profession": "医療",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "医療",
@@ -1773,6 +1902,7 @@
       "rarity": 3,
       "profession": "先鋒",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "先鋒",
@@ -1785,6 +1915,7 @@
       "rarity": 3,
       "profession": "重装",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "重装",
@@ -1797,6 +1928,7 @@
       "rarity": 3,
       "profession": "先鋒",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "先鋒",
@@ -1809,6 +1941,7 @@
       "rarity": 3,
       "profession": "先鋒",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "先鋒",
@@ -1822,6 +1955,7 @@
       "rarity": 3,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "前衛",
@@ -1835,6 +1969,7 @@
       "rarity": 3,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "前衛",
@@ -1847,6 +1982,7 @@
       "rarity": 3,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": false,
       "tags": [
         "近距離",
         "前衛",
@@ -1860,6 +1996,7 @@
       "rarity": 3,
       "profession": "術師",
       "position": "遠距離",
+      "exclusive": false,
       "tags": [
         "遠距離",
         "術師",
@@ -1872,6 +2009,7 @@
       "rarity": 2,
       "profession": "術師",
       "position": "遠距離",
+      "exclusive": true,
       "tags": [
         "遠距離",
         "術師",
@@ -1884,6 +2022,7 @@
       "rarity": 2,
       "profession": "術師",
       "position": "遠距離",
+      "exclusive": true,
       "tags": [
         "遠距離",
         "術師",
@@ -1896,6 +2035,7 @@
       "rarity": 2,
       "profession": "重装",
       "position": "近距離",
+      "exclusive": true,
       "tags": [
         "近距離",
         "重装",
@@ -1908,6 +2048,7 @@
       "rarity": 2,
       "profession": "先鋒",
       "position": "近距離",
+      "exclusive": true,
       "tags": [
         "近距離",
         "先鋒",
@@ -1920,6 +2061,7 @@
       "rarity": 2,
       "profession": "狙撃",
       "position": "遠距離",
+      "exclusive": true,
       "tags": [
         "遠距離",
         "狙撃",
@@ -1932,6 +2074,7 @@
       "rarity": 1,
       "profession": "先鋒",
       "position": "近距離",
+      "exclusive": true,
       "tags": [
         "近距離",
         "先鋒",
@@ -1945,6 +2088,7 @@
       "rarity": 1,
       "profession": "前衛",
       "position": "近距離",
+      "exclusive": true,
       "tags": [
         "近距離",
         "前衛",
@@ -1958,6 +2102,7 @@
       "rarity": 1,
       "profession": "重装",
       "position": "近距離",
+      "exclusive": true,
       "tags": [
         "近距離",
         "重装",
@@ -1971,6 +2116,7 @@
       "rarity": 1,
       "profession": "医療",
       "position": "遠距離",
+      "exclusive": true,
       "tags": [
         "遠距離",
         "医療",
@@ -1984,6 +2130,7 @@
       "rarity": 1,
       "profession": "補助",
       "position": "遠距離",
+      "exclusive": true,
       "tags": [
         "遠距離",
         "補助",
@@ -1997,6 +2144,7 @@
       "rarity": 1,
       "profession": "特殊",
       "position": "近距離",
+      "exclusive": true,
       "tags": [
         "近距離",
         "特殊",
@@ -2010,6 +2158,7 @@
       "rarity": 1,
       "profession": "狙撃",
       "position": "遠距離",
+      "exclusive": true,
       "tags": [
         "遠距離",
         "狙撃",

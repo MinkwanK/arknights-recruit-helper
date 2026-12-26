@@ -45,6 +45,7 @@
       "rarity": 6,
       "profession": "术师",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "术师",
@@ -59,6 +60,7 @@
       "rarity": 6,
       "profession": "特种",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "特种",
@@ -74,6 +76,7 @@
       "rarity": 6,
       "profession": "医疗",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "医疗",
@@ -88,6 +91,7 @@
       "rarity": 6,
       "profession": "术师",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "术师",
@@ -102,6 +106,7 @@
       "rarity": 6,
       "profession": "术师",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "术师",
@@ -116,6 +121,7 @@
       "rarity": 6,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -129,6 +135,7 @@
       "rarity": 6,
       "profession": "重装",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "重装",
@@ -144,6 +151,7 @@
       "rarity": 6,
       "profession": "医疗",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "医疗",
@@ -158,6 +166,7 @@
       "rarity": 6,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -172,6 +181,7 @@
       "rarity": 6,
       "profession": "先锋",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "先锋",
@@ -186,6 +196,7 @@
       "rarity": 6,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -200,6 +211,7 @@
       "rarity": 6,
       "profession": "术师",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "术师",
@@ -213,6 +225,7 @@
       "rarity": 6,
       "profession": "先锋",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "先锋",
@@ -227,6 +240,7 @@
       "rarity": 6,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -241,6 +255,7 @@
       "rarity": 6,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "狙击",
@@ -255,6 +270,7 @@
       "rarity": 6,
       "profession": "重装",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "重装",
@@ -269,6 +285,7 @@
       "rarity": 6,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -283,6 +300,7 @@
       "rarity": 6,
       "profession": "重装",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "重装",
@@ -298,6 +316,7 @@
       "rarity": 6,
       "profession": "特种",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "特种",
@@ -312,6 +331,7 @@
       "rarity": 6,
       "profession": "重装",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "重装",
@@ -327,6 +347,7 @@
       "rarity": 6,
       "profession": "特种",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "特种",
@@ -342,6 +363,7 @@
       "rarity": 6,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -356,6 +378,7 @@
       "rarity": 6,
       "profession": "先锋",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "先锋",
@@ -370,6 +393,7 @@
       "rarity": 6,
       "profession": "重装",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "重装",
@@ -385,6 +409,7 @@
       "rarity": 6,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "狙击",
@@ -398,6 +423,7 @@
       "rarity": 6,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "狙击",
@@ -411,6 +437,7 @@
       "rarity": 6,
       "profession": "术师",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "术师",
@@ -426,6 +453,7 @@
       "rarity": 6,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -440,6 +468,7 @@
       "rarity": 6,
       "profession": "辅助",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "辅助",
@@ -455,6 +484,7 @@
       "rarity": 6,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -469,6 +499,7 @@
       "rarity": 6,
       "profession": "医疗",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "医疗",
@@ -483,6 +514,7 @@
       "rarity": 6,
       "profession": "特种",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "特种",
@@ -497,6 +529,7 @@
       "rarity": 6,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -511,6 +544,7 @@
       "rarity": 6,
       "profession": "先锋",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "先锋",
@@ -525,6 +559,7 @@
       "rarity": 6,
       "profession": "辅助",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "辅助",
@@ -540,6 +575,7 @@
       "rarity": 6,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "狙击",
@@ -553,6 +589,7 @@
       "rarity": 5,
       "profession": "重装",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "重装",
@@ -567,6 +604,7 @@
       "rarity": 5,
       "profession": "特种",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "特种",
@@ -581,6 +619,7 @@
       "rarity": 5,
       "profession": "先锋",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "先锋",
@@ -595,6 +634,7 @@
       "rarity": 5,
       "profession": "辅助",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "辅助",
@@ -608,6 +648,7 @@
       "rarity": 5,
       "profession": "医疗",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "医疗",
@@ -622,6 +663,7 @@
       "rarity": 5,
       "profession": "特种",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "特种",
@@ -636,6 +678,7 @@
       "rarity": 5,
       "profession": "重装",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "重装",
@@ -650,6 +693,7 @@
       "rarity": 5,
       "profession": "重装",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "重装",
@@ -664,6 +708,7 @@
       "rarity": 5,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "狙击",
@@ -677,6 +722,7 @@
       "rarity": 5,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": true,
       "tags": [
         "近战位",
         "近卫",
@@ -691,6 +737,7 @@
       "rarity": 5,
       "profession": "术师",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "术师",
@@ -706,6 +753,7 @@
       "rarity": 5,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "狙击",
@@ -719,6 +767,7 @@
       "rarity": 5,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "狙击",
@@ -733,6 +782,7 @@
       "rarity": 5,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "狙击",
@@ -747,6 +797,7 @@
       "rarity": 5,
       "profession": "特种",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "特种",
@@ -761,6 +812,7 @@
       "rarity": 5,
       "profession": "辅助",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "辅助",
@@ -774,6 +826,7 @@
       "rarity": 5,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -788,6 +841,7 @@
       "rarity": 5,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -802,6 +856,7 @@
       "rarity": 5,
       "profession": "先锋",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "先锋",
@@ -816,6 +871,7 @@
       "rarity": 5,
       "profession": "术师",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "术师",
@@ -829,6 +885,7 @@
       "rarity": 5,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "狙击",
@@ -843,6 +900,7 @@
       "rarity": 5,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -857,6 +915,7 @@
       "rarity": 5,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -871,6 +930,7 @@
       "rarity": 5,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "狙击",
@@ -884,6 +944,7 @@
       "rarity": 5,
       "profession": "辅助",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "辅助",
@@ -898,6 +959,7 @@
       "rarity": 5,
       "profession": "先锋",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "先锋",
@@ -912,6 +974,7 @@
       "rarity": 5,
       "profession": "辅助",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "辅助",
@@ -926,6 +989,7 @@
       "rarity": 5,
       "profession": "医疗",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "医疗",
@@ -939,6 +1003,7 @@
       "rarity": 5,
       "profession": "辅助",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "辅助",
@@ -953,6 +1018,7 @@
       "rarity": 5,
       "profession": "特种",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "特种",
@@ -967,6 +1033,7 @@
       "rarity": 5,
       "profession": "重装",
       "position": "近战位",
+      "exclusive": true,
       "tags": [
         "近战位",
         "重装",
@@ -982,6 +1049,7 @@
       "rarity": 5,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "狙击",
@@ -995,6 +1063,7 @@
       "rarity": 5,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "狙击",
@@ -1008,6 +1077,7 @@
       "rarity": 5,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -1021,6 +1091,7 @@
       "rarity": 5,
       "profession": "术师",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "术师",
@@ -1034,6 +1105,7 @@
       "rarity": 5,
       "profession": "特种",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "特种",
@@ -1048,6 +1120,7 @@
       "rarity": 5,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "狙击",
@@ -1061,6 +1134,7 @@
       "rarity": 5,
       "profession": "医疗",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "医疗",
@@ -1075,6 +1149,7 @@
       "rarity": 5,
       "profession": "辅助",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "辅助",
@@ -1089,6 +1164,7 @@
       "rarity": 5,
       "profession": "重装",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "重装",
@@ -1103,6 +1179,7 @@
       "rarity": 5,
       "profession": "医疗",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "医疗",
@@ -1116,6 +1193,7 @@
       "rarity": 5,
       "profession": "特种",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "特种",
@@ -1130,6 +1208,7 @@
       "rarity": 5,
       "profession": "特种",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "特种",
@@ -1144,6 +1223,7 @@
       "rarity": 5,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -1157,6 +1237,7 @@
       "rarity": 5,
       "profession": "先锋",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "先锋",
@@ -1171,6 +1252,7 @@
       "rarity": 5,
       "profession": "术师",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "术师",
@@ -1185,6 +1267,7 @@
       "rarity": 5,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "狙击",
@@ -1198,6 +1281,7 @@
       "rarity": 5,
       "profession": "术师",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "术师",
@@ -1212,6 +1296,7 @@
       "rarity": 5,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -1226,6 +1311,7 @@
       "rarity": 5,
       "profession": "先锋",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "先锋",
@@ -1240,6 +1326,7 @@
       "rarity": 5,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -1254,6 +1341,7 @@
       "rarity": 5,
       "profession": "医疗",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "医疗",
@@ -1267,6 +1355,7 @@
       "rarity": 5,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "狙击",
@@ -1280,6 +1369,7 @@
       "rarity": 5,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "狙击",
@@ -1294,6 +1384,7 @@
       "rarity": 5,
       "profession": "重装",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "重装",
@@ -1308,6 +1399,7 @@
       "rarity": 5,
       "profession": "特种",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "特种",
@@ -1322,6 +1414,7 @@
       "rarity": 4,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -1335,6 +1428,7 @@
       "rarity": 4,
       "profession": "术师",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "术师",
@@ -1348,6 +1442,7 @@
       "rarity": 4,
       "profession": "重装",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "重装",
@@ -1361,6 +1456,7 @@
       "rarity": 4,
       "profession": "辅助",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "辅助",
@@ -1373,6 +1469,7 @@
       "rarity": 4,
       "profession": "术师",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "术师",
@@ -1386,6 +1483,7 @@
       "rarity": 4,
       "profession": "特种",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "特种",
@@ -1399,6 +1497,7 @@
       "rarity": 4,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "狙击",
@@ -1412,6 +1511,7 @@
       "rarity": 4,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -1425,6 +1525,7 @@
       "rarity": 4,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -1437,6 +1538,7 @@
       "rarity": 4,
       "profession": "特种",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "特种",
@@ -1449,6 +1551,7 @@
       "rarity": 4,
       "profession": "医疗",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "医疗",
@@ -1461,6 +1564,7 @@
       "rarity": 4,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -1474,6 +1578,7 @@
       "rarity": 4,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -1486,6 +1591,7 @@
       "rarity": 4,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "狙击",
@@ -1499,6 +1605,7 @@
       "rarity": 4,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "狙击",
@@ -1512,6 +1619,7 @@
       "rarity": 4,
       "profession": "术师",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "术师",
@@ -1525,6 +1633,7 @@
       "rarity": 4,
       "profession": "先锋",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "先锋",
@@ -1538,6 +1647,7 @@
       "rarity": 4,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "狙击",
@@ -1551,6 +1661,7 @@
       "rarity": 4,
       "profession": "重装",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "重装",
@@ -1563,6 +1674,7 @@
       "rarity": 4,
       "profession": "辅助",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "辅助",
@@ -1576,6 +1688,7 @@
       "rarity": 4,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "狙击",
@@ -1589,6 +1702,7 @@
       "rarity": 4,
       "profession": "术师",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "术师",
@@ -1602,6 +1716,7 @@
       "rarity": 4,
       "profession": "医疗",
       "position": "远程位",
+      "exclusive": true,
       "tags": [
         "远程位",
         "医疗",
@@ -1615,6 +1730,7 @@
       "rarity": 4,
       "profession": "先锋",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "先锋",
@@ -1628,6 +1744,7 @@
       "rarity": 4,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -1640,6 +1757,7 @@
       "rarity": 4,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "狙击",
@@ -1653,6 +1771,7 @@
       "rarity": 4,
       "profession": "特种",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "特种",
@@ -1666,6 +1785,7 @@
       "rarity": 4,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "狙击",
@@ -1678,6 +1798,7 @@
       "rarity": 4,
       "profession": "先锋",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "先锋",
@@ -1691,6 +1812,7 @@
       "rarity": 4,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -1704,6 +1826,7 @@
       "rarity": 4,
       "profession": "辅助",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "辅助",
@@ -1717,6 +1840,7 @@
       "rarity": 4,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": true,
       "tags": [
         "近战位",
         "近卫",
@@ -1730,6 +1854,7 @@
       "rarity": 4,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -1742,6 +1867,7 @@
       "rarity": 4,
       "profession": "医疗",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "医疗",
@@ -1754,6 +1880,7 @@
       "rarity": 4,
       "profession": "重装",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "重装",
@@ -1766,6 +1893,7 @@
       "rarity": 4,
       "profession": "重装",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "重装",
@@ -1778,6 +1906,7 @@
       "rarity": 4,
       "profession": "医疗",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "医疗",
@@ -1790,6 +1919,7 @@
       "rarity": 4,
       "profession": "先锋",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "先锋",
@@ -1803,6 +1933,7 @@
       "rarity": 4,
       "profession": "术师",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "术师",
@@ -1815,6 +1946,7 @@
       "rarity": 4,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "狙击",
@@ -1827,6 +1959,7 @@
       "rarity": 4,
       "profession": "特种",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "特种",
@@ -1839,6 +1972,7 @@
       "rarity": 4,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -1852,6 +1986,7 @@
       "rarity": 3,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "狙击",
@@ -1864,6 +1999,7 @@
       "rarity": 3,
       "profession": "术师",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "术师",
@@ -1876,6 +2012,7 @@
       "rarity": 3,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": true,
       "tags": [
         "远程位",
         "狙击",
@@ -1888,6 +2025,7 @@
       "rarity": 3,
       "profession": "医疗",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "医疗",
@@ -1900,6 +2038,7 @@
       "rarity": 3,
       "profession": "重装",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "重装",
@@ -1913,6 +2052,7 @@
       "rarity": 3,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -1925,6 +2065,7 @@
       "rarity": 3,
       "profession": "辅助",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "辅助",
@@ -1937,6 +2078,7 @@
       "rarity": 3,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -1950,6 +2092,7 @@
       "rarity": 3,
       "profession": "术师",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "术师",
@@ -1962,6 +2105,7 @@
       "rarity": 3,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "近卫",
@@ -1975,6 +2119,7 @@
       "rarity": 3,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "狙击",
@@ -1987,6 +2132,7 @@
       "rarity": 3,
       "profession": "重装",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "重装",
@@ -1999,6 +2145,7 @@
       "rarity": 3,
       "profession": "先锋",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "先锋",
@@ -2012,6 +2159,7 @@
       "rarity": 3,
       "profession": "医疗",
       "position": "远程位",
+      "exclusive": false,
       "tags": [
         "远程位",
         "医疗",
@@ -2024,6 +2172,7 @@
       "rarity": 3,
       "profession": "先锋",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "先锋",
@@ -2036,6 +2185,7 @@
       "rarity": 3,
       "profession": "先锋",
       "position": "近战位",
+      "exclusive": false,
       "tags": [
         "近战位",
         "先锋",
@@ -2048,6 +2198,7 @@
       "rarity": 2,
       "profession": "术师",
       "position": "远程位",
+      "exclusive": true,
       "tags": [
         "远程位",
         "术师",
@@ -2060,6 +2211,7 @@
       "rarity": 2,
       "profession": "先锋",
       "position": "近战位",
+      "exclusive": true,
       "tags": [
         "近战位",
         "先锋",
@@ -2072,6 +2224,7 @@
       "rarity": 2,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": true,
       "tags": [
         "远程位",
         "狙击",
@@ -2084,6 +2237,7 @@
       "rarity": 2,
       "profession": "术师",
       "position": "远程位",
+      "exclusive": true,
       "tags": [
         "远程位",
         "术师",
@@ -2096,6 +2250,7 @@
       "rarity": 2,
       "profession": "重装",
       "position": "近战位",
+      "exclusive": true,
       "tags": [
         "近战位",
         "重装",
@@ -2108,6 +2263,7 @@
       "rarity": 1,
       "profession": "先锋",
       "position": "近战位",
+      "exclusive": true,
       "tags": [
         "近战位",
         "先锋",
@@ -2121,6 +2277,7 @@
       "rarity": 1,
       "profession": "近卫",
       "position": "近战位",
+      "exclusive": true,
       "tags": [
         "近战位",
         "近卫",
@@ -2134,6 +2291,7 @@
       "rarity": 1,
       "profession": "重装",
       "position": "近战位",
+      "exclusive": true,
       "tags": [
         "近战位",
         "重装",
@@ -2147,6 +2305,7 @@
       "rarity": 1,
       "profession": "术师",
       "position": "远程位",
+      "exclusive": true,
       "tags": [
         "远程位",
         "术师",
@@ -2160,6 +2319,7 @@
       "rarity": 1,
       "profession": "医疗",
       "position": "远程位",
+      "exclusive": true,
       "tags": [
         "远程位",
         "医疗",
@@ -2173,6 +2333,7 @@
       "rarity": 1,
       "profession": "辅助",
       "position": "远程位",
+      "exclusive": true,
       "tags": [
         "远程位",
         "辅助",
@@ -2186,6 +2347,7 @@
       "rarity": 1,
       "profession": "特种",
       "position": "近战位",
+      "exclusive": true,
       "tags": [
         "近战位",
         "特种",
@@ -2199,6 +2361,7 @@
       "rarity": 1,
       "profession": "狙击",
       "position": "远程位",
+      "exclusive": true,
       "tags": [
         "远程位",
         "狙击",

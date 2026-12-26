@@ -11,7 +11,7 @@ LANG_LABELS = {
     "kr": "KR 한국어",
     "en": "EN English",
     "jp": "JP 日本語",
-    "cn": "CN 简体中文",
+    "cn": "CN 中文",
 }
 
 STRINGS: dict[str, dict[str, str]] = {
@@ -70,6 +70,11 @@ STRINGS: dict[str, dict[str, str]] = {
         "theme_rhodes_gold": "앰버 골드",
         "theme_tactical_olive": "올리브 다크",
         "theme_espresso_coral": "에스프레소",
+        "sound_pill": "알림음",
+        "exclusive_badge": "공채 전용",
+        "alert_6star": "★ 6성 확정 감지! 태그 갱신 주의 (9시간 필수)",
+        "alert_5star": "★ 5성 확정 조합 감지! (9시간 추천)",
+        "hotkey_hint": "F8 감지 · F9 숨김",
     },
     "en": {
         "window_title": "Arknights Recruitment Local AI Helper",
@@ -126,6 +131,11 @@ STRINGS: dict[str, dict[str, str]] = {
         "theme_rhodes_gold": "Amber Gold",
         "theme_tactical_olive": "Olive Dark",
         "theme_espresso_coral": "Espresso",
+        "sound_pill": "Sound",
+        "exclusive_badge": "Recruit Only",
+        "alert_6star": "★ 6★ Top Operator detected! Do NOT refresh (set 9:00)",
+        "alert_5star": "★ 5★ Guaranteed combo detected! (set 9:00)",
+        "hotkey_hint": "F8 Scan · F9 Hide",
     },
     "jp": {
         "window_title": "アークナイツ 公開求人 ローカルAIツール",
@@ -178,10 +188,15 @@ STRINGS: dict[str, dict[str, str]] = {
         "raw_ocr_tip": "認識テキスト: {raw}",
         "raw_ocr_empty": "テキスト未検出",
         "roi_banner": "公開求人の「タグ5個の領域」をドラッグで選択してください (ESC: キャンセル)",
-        "theme_paper_light": "ペーパーライト",
-        "theme_rhodes_gold": "アンバーゴールド",
-        "theme_tactical_olive": "オリーブダーク",
+        "theme_paper_light": "ペーパー",
+        "theme_rhodes_gold": "アンバー",
+        "theme_tactical_olive": "オリーブ",
         "theme_espresso_coral": "エスプレッソ",
+        "sound_pill": "通知音",
+        "exclusive_badge": "求人限定",
+        "alert_6star": "★ ★6上級エリート検出！タグ更新注意（9時間必須）",
+        "alert_5star": "★ ★5確定の組み合わせを検出！（9時間推奨）",
+        "hotkey_hint": "F8 監視 · F9 表示",
     },
     "cn": {
         "window_title": "明日方舟 公开招募 本地AI助手",
@@ -238,6 +253,11 @@ STRINGS: dict[str, dict[str, str]] = {
         "theme_rhodes_gold": "琥珀暗金",
         "theme_tactical_olive": "战术橄榄",
         "theme_espresso_coral": "暖棕深色",
+        "sound_pill": "提示音",
+        "exclusive_badge": "公招限定",
+        "alert_6star": "★ 检测到6★高级资深干员！切勿刷新（请拉满9小时）",
+        "alert_5star": "★ 检测到5★保底组合！（建议9小时）",
+        "hotkey_hint": "F8 识别 · F9 显隐",
     },
 }
 

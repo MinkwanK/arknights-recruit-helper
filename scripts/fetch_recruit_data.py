@@ -122,8 +122,20 @@ def parse_rarity(raw_rarity: str | int) -> int:
     return int(m.group(1))
 
 
-def parse_recruit_detail(recruit_detail: str, name_aliases: dict[str, str]) -> set[str]:
-    """Extract recruitable operator names from gacha_table['recruitDetail']."""
+def parse_recruit_detail(
+    recruit_detail: str, name_aliases: dict[str, str]
+) -> tuple[set[str], set[str]]:
+    """Extract (all_recruitable_names, exclusive_names) from gacha_table['recruitDetail'].
+
+    Operators wrapped in <@rc.eml>...</> are officially recruitment-exclusive (e.g., Indra, Vulcan, Estelle).
+    """
+    exclusive_names: set[str] = set()
+    for match in re.findall(r"<@rc\.eml>([^<]+)</>", recruit_detail):
+        for part in match.split("/"):
+            n = part.strip()
+            if n:
+                exclusive_names.add(name_aliases.get(n, n))
+
     cleaned = re.sub(r"<[^>]+>", "", recruit_detail)
     cleaned = cleaned.replace("\\n", "\n")
 
@@ -135,7 +147,6 @@ def parse_recruit_detail(recruit_detail: str, name_aliases: dict[str, str]) -> s
             continue
         if "★" in line:
             in_pool_section = True
-            # Handle lines like "★6" or "★★★★★★\nName1 / Name2" or inline "★6 Name1 / Name2"
             after_star = re.sub(r"^.*?★+\s*\d*\s*", "", line).strip()
             if after_star and "/" in after_star:
                 for part in after_star.split("/"):
@@ -146,14 +157,13 @@ def parse_recruit_detail(recruit_detail: str, name_aliases: dict[str, str]) -> s
         if in_pool_section:
             if line.startswith("-") or line.startswith("※") or line.startswith("*") or "公開求人でのみ" in line:
                 continue
-            # Skip explanatory prose lines that have no '/' separator and are very long
             if "/" not in line and len(line) > 30:
                 continue
             for part in line.split("/"):
                 n = part.strip()
                 if n and len(n) <= 35:
                     names.add(name_aliases.get(n, n))
-    return names
+    return names, exclusive_names
 
 
 def build_server_db(server_key: str) -> dict:
@@ -172,9 +182,9 @@ def build_server_db(server_key: str) -> dict:
     robot_tag = tag_by_id[TAG_ID_ROBOT]
 
     recruit_detail = gacha_table.get("recruitDetail", "")
-    recruitable_names = parse_recruit_detail(recruit_detail, cfg["name_aliases"])
-    # Case-insensitive fallback map for EN minor casing quirks
+    recruitable_names, exclusive_names = parse_recruit_detail(recruit_detail, cfg["name_aliases"])
     recruitable_lower = {n.lower(): n for n in recruitable_names}
+    exclusive_lower = {n.lower() for n in exclusive_names}
 
     operators: list[dict] = []
     seen_names: set[str] = set()
@@ -225,6 +235,11 @@ def build_server_db(server_key: str) -> dict:
                 tags.append(t)
                 tag_set.add(t)
 
+        is_exclusive = (
+            matched_key in exclusive_names
+            or name.lower() in exclusive_lower
+            or rarity == 1
+        )
         operators.append(
             {
                 "id": char_id,
@@ -232,6 +247,7 @@ def build_server_db(server_key: str) -> dict:
                 "rarity": rarity,
                 "profession": profession,
                 "position": position,
+                "exclusive": is_exclusive,
                 "tags": op_tags,
             }
         )
@@ -267,9 +283,10 @@ def main() -> None:
         db = build_server_db(server_key)
         out_path = data_dir / f"recruit_db_{server_key}.json"
         out_path.write_text(json.dumps(db, ensure_ascii=False, indent=2), encoding="utf-8")
+        excl_45 = [o["name"] for o in db["operators"] if o.get("exclusive") and o["rarity"] >= 4]
         print(
             f"[{server_key.upper()}] Saved {len(db['operators'])} operators, {len(db['tags'])} tags "
-            f"(special={db['special_tags']}, unmatched={db['unmatched_names']})"
+            f"(4★+ exclusive={excl_45}, unmatched={db['unmatched_names']})"
         )
 
 

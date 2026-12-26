@@ -2,9 +2,42 @@
 
 from __future__ import annotations
 
+import ctypes
 import threading
 import time
+from ctypes import wintypes
 from dataclasses import dataclass
+
+try:
+    import winsound
+except ImportError:
+    winsound = None  # type: ignore[assignment]
+
+WM_HOTKEY = 0x0312
+MOD_NOREPEAT = 0x4000
+VK_F8 = 0x77
+VK_F9 = 0x78
+HOTKEY_ID_TOGGLE_SCAN = 1001
+HOTKEY_ID_TOGGLE_VISIBILITY = 1002
+
+
+def play_rarity_chime(tier: int) -> None:
+    """Play a brief non-blocking chime for 6★ (tier=6) or 5★ (tier=5) detection."""
+    if winsound is None:
+        return
+
+    def _beep() -> None:
+        try:
+            if tier >= 6:
+                for freq, dur in ((880, 95), (1175, 95), (1568, 160)):
+                    winsound.Beep(freq, dur)
+            elif tier == 5:
+                for freq, dur in ((784, 95), (1047, 140)):
+                    winsound.Beep(freq, dur)
+        except Exception:
+            pass
+
+    threading.Thread(target=_beep, daemon=True).start()
 
 from PySide6.QtCore import QPoint, QRect, Qt, QThread, Signal
 from PySide6.QtGui import QColor, QFont, QPainter, QPen, QPixmap
@@ -284,6 +317,8 @@ class RecruitHelperWindow(QWidget):
         self._manual_buttons: dict[str, QPushButton] = {}
         self._region_overlay: RegionSelectorOverlay | None = None
         self._last_status_key = "status_init"
+        self._last_alert_sig: tuple[str, ...] | None = None
+        self._hotkeys_registered = False
         self._roi_rect: tuple[int, int, int, int] | None = (
             tuple(self._settings.roi) if self._settings.roi else None  # type: ignore[arg-type]
         )
@@ -293,6 +328,7 @@ class RecruitHelperWindow(QWidget):
         self._build_ui()
         self._start_worker()
         self._apply_saved_state()
+        self._register_global_hotkeys()
         self._refresh_windows(auto_select=True)
 
     def _get_solver(self, lang: str) -> RecruitSolver:
@@ -407,7 +443,7 @@ class RecruitHelperWindow(QWidget):
         ctrl_v.addLayout(action_row)
 
         opt_row = QHBoxLayout()
-        opt_row.setSpacing(8)
+        opt_row.setSpacing(6)
 
         self.robot_btn = QPushButton()
         self.robot_btn.setObjectName("togglePill")
@@ -416,24 +452,31 @@ class RecruitHelperWindow(QWidget):
         self.robot_btn.toggled.connect(self._on_robot_toggled)
         opt_row.addWidget(self.robot_btn)
 
+        self.sound_btn = QPushButton()
+        self.sound_btn.setObjectName("togglePill")
+        self.sound_btn.setCheckable(True)
+        self.sound_btn.setChecked(self._settings.sound_alert)
+        self.sound_btn.toggled.connect(self._on_sound_toggled)
+        opt_row.addWidget(self.sound_btn)
+
         self.op_lbl = QLabel()
         opt_row.addWidget(self.op_lbl)
 
         self.opacity_slider = QSlider(Qt.Orientation.Horizontal)
         self.opacity_slider.setRange(55, 100)
         self.opacity_slider.setValue(self._settings.opacity)
-        self.opacity_slider.setFixedWidth(74)
+        self.opacity_slider.setFixedWidth(48)
         self.opacity_slider.valueChanged.connect(self._on_opacity_changed)
         opt_row.addWidget(self.opacity_slider)
 
         self.opacity_val_lbl = QLabel(f"{self._settings.opacity}%")
-        self.opacity_val_lbl.setFixedWidth(32)
+        self.opacity_val_lbl.setFixedWidth(28)
         opt_row.addWidget(self.opacity_val_lbl)
 
         opt_row.addStretch()
 
         self.theme_combo = QComboBox()
-        self.theme_combo.setFixedWidth(124)
+        self.theme_combo.setFixedWidth(122)
         for key in THEMES:
             self.theme_combo.addItem("", key)
         self.theme_combo.currentIndexChanged.connect(self._on_theme_changed)
@@ -496,6 +539,12 @@ class RecruitHelperWindow(QWidget):
         res_hdr.addWidget(self.mode_lbl)
         root.addLayout(res_hdr)
 
+        # High-rarity alert banner (visible only when 5★/6★ guaranteed combo is present)
+        self.alert_banner = QLabel()
+        self.alert_banner.setVisible(False)
+        self.alert_banner.setWordWrap(True)
+        root.addWidget(self.alert_banner)
+
         self.scroll = QScrollArea()
         self.scroll.setWidgetResizable(True)
         self.results_container = QWidget()
@@ -520,6 +569,9 @@ class RecruitHelperWindow(QWidget):
         self.status_lbl = QLabel()
         self.status_lbl.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
         status_row.addWidget(self.status_lbl, stretch=1)
+
+        self.hotkey_lbl = QLabel()
+        status_row.addWidget(self.hotkey_lbl)
 
         self.latency_lbl = QLabel("")
         status_row.addWidget(self.latency_lbl)
@@ -573,6 +625,7 @@ class RecruitHelperWindow(QWidget):
             theme=self.theme.key,
             opacity=self.opacity_slider.value(),
             include_robots=self.robot_btn.isChecked(),
+            sound_alert=self.sound_btn.isChecked(),
             always_on_top=self.pin_btn.isChecked(),
             capture_mode=self._capture_mode,
             roi=list(self._roi_rect) if self._roi_rect else None,
@@ -612,7 +665,9 @@ class RecruitHelperWindow(QWidget):
         self.toggle_btn.setText(tr(lang, "stop_btn" if self._is_capturing else "start_btn"))
         self.manual_toggle_btn.setText(tr(lang, "manual_tags"))
         self.robot_btn.setText(tr(lang, "robots_pill"))
+        self.sound_btn.setText(tr(lang, "sound_pill"))
         self.op_lbl.setText(tr(lang, "opacity"))
+        self.hotkey_lbl.setText(tr(lang, "hotkey_hint"))
         self.theme_combo.setToolTip(tr(lang, "theme_tip"))
         self.reset_roi_btn.setText(tr(lang, "reset_roi"))
         self.tags_title_lbl.setText(tr(lang, "detected_tags"))
@@ -676,6 +731,7 @@ class RecruitHelperWindow(QWidget):
         dot_color = "#22C55E" if self._is_capturing else t.text_muted
         self.status_dot.setStyleSheet(f"color: {dot_color}; font-size: 10px;")
         self.status_lbl.setStyleSheet(f"color: {t.text_sub}; font-size: 11px;")
+        self.hotkey_lbl.setStyleSheet(f"color: {t.text_muted}; font-size: 10px;")
         self.latency_lbl.setStyleSheet(f"color: {t.text_muted}; font-size: 10.5px; font-weight: 600;")
 
         self._rebuild_manual_tag_grid()
@@ -698,6 +754,51 @@ class RecruitHelperWindow(QWidget):
     def _on_robot_toggled(self, _checked: bool) -> None:
         self._recompute_results()
         self._save_current_settings()
+
+    def _on_sound_toggled(self, _checked: bool) -> None:
+        self._save_current_settings()
+
+    def _register_global_hotkeys(self) -> None:
+        try:
+            hwnd = int(self.winId())
+            user32 = ctypes.windll.user32
+            user32.RegisterHotKey(hwnd, HOTKEY_ID_TOGGLE_SCAN, MOD_NOREPEAT, VK_F8)
+            user32.RegisterHotKey(hwnd, HOTKEY_ID_TOGGLE_VISIBILITY, MOD_NOREPEAT, VK_F9)
+            self._hotkeys_registered = True
+        except Exception:
+            self._hotkeys_registered = False
+
+    def _unregister_global_hotkeys(self) -> None:
+        if not self._hotkeys_registered:
+            return
+        try:
+            hwnd = int(self.winId())
+            user32 = ctypes.windll.user32
+            user32.UnregisterHotKey(hwnd, HOTKEY_ID_TOGGLE_SCAN)
+            user32.UnregisterHotKey(hwnd, HOTKEY_ID_TOGGLE_VISIBILITY)
+        except Exception:
+            pass
+        self._hotkeys_registered = False
+
+    def nativeEvent(self, event_type, message):
+        try:
+            if bytes(event_type) == b"windows_generic_MSG":
+                msg = wintypes.MSG.from_address(int(message))
+                if msg.message == WM_HOTKEY:
+                    hk_id = int(msg.wParam)
+                    if hk_id == HOTKEY_ID_TOGGLE_SCAN:
+                        self._toggle_capture()
+                        return True, 0
+                    if hk_id == HOTKEY_ID_TOGGLE_VISIBILITY:
+                        if self.isVisible() and not self.isMinimized():
+                            self.hide()
+                        else:
+                            self.showNormal()
+                            self.raise_()
+                        return True, 0
+        except Exception:
+            pass
+        return super().nativeEvent(event_type, message)
 
     def _start_worker(self) -> None:
         self.worker = CaptureWorker(self.lang, self.matcher)
@@ -833,6 +934,7 @@ class RecruitHelperWindow(QWidget):
 
     def _clear_tags(self) -> None:
         self._current_tags.clear()
+        self._last_alert_sig = None
         for btn in self._manual_buttons.values():
             btn.setChecked(False)
         self._render_detected_tags()
@@ -857,26 +959,36 @@ class RecruitHelperWindow(QWidget):
         self.status_lbl.setToolTip(tooltip)
 
         if tags:
+            new_sig = tuple(sorted(tags))
             self._current_tags = list(tags)
             for t, btn in self._manual_buttons.items():
                 btn.blockSignals(True)
                 btn.setChecked(t in self._current_tags)
                 btn.blockSignals(False)
             self._render_detected_tags()
-            self._recompute_results()
+            combos = self._recompute_results()
+            if new_sig != self._last_alert_sig:
+                self._last_alert_sig = new_sig
+                if self.sound_btn.isChecked() and combos:
+                    top_cat = combos[0].category
+                    if top_cat == "6star":
+                        play_rarity_chime(6)
+                    elif top_cat == "5star":
+                        play_rarity_chime(5)
             self.status_dot.setStyleSheet("color: #22C55E; font-size: 10px;")
             self.status_lbl.setText(tr(self.lang, "status_detected", n=len(tags)))
         else:
             self._last_status_key = "status_waiting"
             self.status_lbl.setText(tr(self.lang, "status_waiting"))
 
-    def _recompute_results(self) -> None:
+    def _recompute_results(self) -> list[ComboResult]:
         combos = self.solver.solve(
             self._current_tags,
             include_robots=self.robot_btn.isChecked(),
             min_guaranteed_rarity=4,
         )
         self._render_results(combos)
+        return combos
 
     def _render_detected_tags(self) -> None:
         while self.detected_tags_layout.count():
@@ -923,6 +1035,7 @@ class RecruitHelperWindow(QWidget):
         t = self.theme
 
         if not self._current_tags:
+            self.alert_banner.setVisible(False)
             self.combo_count_lbl.setText("")
             guide = QFrame()
             guide.setObjectName("panelCard")
@@ -957,6 +1070,7 @@ class RecruitHelperWindow(QWidget):
             return
 
         if not combos:
+            self.alert_banner.setVisible(False)
             self.combo_count_lbl.setText(tr(self.lang, "combo_zero"))
             card = QFrame()
             card.setObjectName("panelCard")
@@ -975,6 +1089,27 @@ class RecruitHelperWindow(QWidget):
             return
 
         self.combo_count_lbl.setText(tr(self.lang, "combo_count", n=len(combos)))
+
+        # Update high-rarity visual alert banner
+        top_cat = combos[0].category
+        if top_cat == "6star":
+            self.alert_banner.setText(tr(self.lang, "alert_6star"))
+            self.alert_banner.setStyleSheet(
+                f"background-color: {t.rarity_6[4]}; color: {t.rarity_6[5]}; "
+                f"border: 1.5px solid {t.rarity_6[0]}; border-radius: 7px; "
+                "padding: 6px 10px; font-size: 11.5px; font-weight: 800;"
+            )
+            self.alert_banner.setVisible(True)
+        elif top_cat == "5star":
+            self.alert_banner.setText(tr(self.lang, "alert_5star"))
+            self.alert_banner.setStyleSheet(
+                f"background-color: {t.rarity_5[4]}; color: {t.rarity_5[5]}; "
+                f"border: 1.5px solid {t.rarity_5[0]}; border-radius: 7px; "
+                "padding: 6px 10px; font-size: 11.5px; font-weight: 800;"
+            )
+            self.alert_banner.setVisible(True)
+        else:
+            self.alert_banner.setVisible(False)
 
         rarity_map = {
             "6star": (t.rarity_6, tr(self.lang, "badge_6")),
@@ -1009,12 +1144,22 @@ class RecruitHelperWindow(QWidget):
             outer_h.addLayout(cv, stretch=1)
 
             top = QHBoxLayout()
+            top.setSpacing(6)
             b_lbl = QLabel(badge_txt)
             b_lbl.setStyleSheet(
                 f"background-color: {badge_bg}; color: {badge_fg}; font-weight: 800; "
                 "font-size: 10.5px; padding: 2px 8px; border-radius: 4px; border: none;"
             )
             top.addWidget(b_lbl)
+
+            if combo.has_exclusive_4plus:
+                excl_lbl = QLabel(f"★ {tr(self.lang, 'exclusive_badge')}")
+                excl_lbl.setStyleSheet(
+                    "background-color: #059669; color: #FFFFFF; font-weight: 800; "
+                    "font-size: 10px; padding: 2px 7px; border-radius: 4px; border: none;"
+                )
+                top.addWidget(excl_lbl)
+
             top.addStretch()
 
             time_lbl = QLabel(combo.recommended_time)
@@ -1049,9 +1194,14 @@ class RecruitHelperWindow(QWidget):
             op_parts: list[str] = []
             for op in shown_ops:
                 sc = t.star_colors.get(op.rarity, t.text_sub)
+                excl_mark = (
+                    " <span style='color:#059669; font-weight:800;'>[★]</span>"
+                    if (op.exclusive and op.rarity >= 4)
+                    else ""
+                )
                 op_parts.append(
                     f"<span style='color:{sc}; font-weight:800;'>{op.rarity}★</span> "
-                    f"<span style='color:{t.op_name_fg};'>{op.name}</span>"
+                    f"<span style='color:{t.op_name_fg};'>{op.name}</span>{excl_mark}"
                 )
             ops_html = " &nbsp;·&nbsp; ".join(op_parts)
             if hidden_count > 0:
@@ -1075,6 +1225,7 @@ class RecruitHelperWindow(QWidget):
 
     def closeEvent(self, event) -> None:
         self._save_current_settings()
+        self._unregister_global_hotkeys()
         self.worker.shutdown()
         self.worker.wait(1500)
         super().closeEvent(event)
